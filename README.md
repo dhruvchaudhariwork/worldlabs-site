@@ -2,13 +2,15 @@
 
 Website for [tryworldlabs.com](https://tryworldlabs.com).
 
-The homepage introduces Playfield Labs as a research lab developing original training data, game-engine RL gyms, and controlled evaluation of agent progress. It includes email contact, game-developer partnerships, and a research thesis link. The retired Interact and Worldline Bench sections are no longer displayed.
+The homepage is a warm, orange, scroll-driven WebGL field. Procedural silk terrain, sparkles, dust, cursor trails, and click ripples surround particle sculptures that morph through six story chapters. The copy introduces Playfield Labs' original training data, game-engine learning environments, long-horizon tasks, and controlled evaluation. Chapter numbers identify the story sequence; they are not research or business metrics. The research thesis and email contact remain accessible.
+
+`index.html` contains all homepage CSS and one inline module, with no build step, images, or videos. It can be opened directly as a local file; an internet connection is needed for the Three.js r160 CDN import and Google Fonts Geist. Ambient audio starts only after choosing Sound on. The page supports mobile layouts, keyboard navigation, reduced motion, and a readable scroll story when WebGL or the CDN is unavailable.
 
 ## Files
 
-- `index.html`: homepage.
-- `memo.html`, `memo.css`: a detailed research memo at `/memo` covering game-engine RL, connected creative workflows, verification, existing-game partnerships, a proposed hosting model, broader simulation applications, and controlled experiments. It cites eight research papers and four primary technical references. The memo uses the homepage’s shared typography, colors, and column width, with responsive and print layouts.
-- `horizon.css`: shared homepage and memo layout, typography, and brand styling.
+- `index.html`: standalone procedural WebGL homepage, including styles, shaders, sound, and interactions.
+- `memo.html`, `memo.css`: a detailed research memo at `/memo` covering game-engine RL, connected creative workflows, verification, existing-game partnerships, a proposed hosting model, broader simulation applications, and controlled experiments. It cites eight research papers and four primary technical references. The memo retains its editorial typography and responsive and print layouts.
+- `horizon.css`: retained layout and typography for the research memo. The homepage uses inline styles.
 - `assets/memo-figures/`: original workflow and training-loop diagrams, two source-derived research charts, mobile SVG compositions, downloadable PNGs, and the chart data in `research-data.csv`.
 - `scripts/render-memo-figures.py`: optional Matplotlib authoring script for the figures; the site serves the committed assets and needs no Python runtime or build step.
 - `assets/` and root icons: brand mark, local fonts, and their licenses.
