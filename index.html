@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
   <style>
     :root{--soot:#0b0705;--char:#1c0e06;--ember:#ff6a13;--apricot:#ffb36b;--ash:#fbe9d7;--muted:#c39a7d;--line:rgba(255,179,107,.22);--mono:'Geist','Helvetica Neue',Arial,sans-serif;--display:'Geist','Helvetica Neue',Arial,sans-serif;--pad:clamp(16px,3vw,36px);--ease:cubic-bezier(.2,.8,.2,1)}
-    *,*::before,*::after{box-sizing:border-box}html{background:var(--soot);scroll-behavior:smooth}html,body{margin:0;color:var(--ash);font-family:var(--display);-webkit-font-smoothing:antialiased;overflow-x:hidden}body{background:var(--soot)}body.loading{overflow:hidden;height:100svh}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:1px solid var(--apricot);outline-offset:4px}h1,h2,p{margin:0}.label{font:500 12px/1 var(--mono);letter-spacing:.01em}::selection{background:var(--ember);color:var(--soot)}
+    *,*::before,*::after{box-sizing:border-box}html{background:var(--soot);scroll-behavior:smooth}html,body{margin:0;color:var(--ash);font-family:var(--display);-webkit-font-smoothing:antialiased;overflow-x:hidden}body{background:var(--soot)}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:1px solid var(--apricot);outline-offset:4px}h1,h2,p{margin:0}.label{font:500 12px/1 var(--mono);letter-spacing:.01em}::selection{background:var(--ember);color:var(--soot)}
     #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;touch-action:pan-y;display:block}.shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 80% at 50% 42%,transparent 35%,rgba(11,7,5,.82) 100%),linear-gradient(to top,rgba(11,7,5,.9) 0%,transparent 38%),linear-gradient(to bottom,rgba(11,7,5,.7) 0%,transparent 16%)}
     .grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");animation:grain 1.2s steps(4) infinite}@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-1.5%,1%)}50%{transform:translate(1%,-1.5%)}75%{transform:translate(-1%,1.5%)}}
     #scroll-space{height:1100vh}.ui{position:fixed;inset:0;z-index:5;pointer-events:none}.ui button,.ui a{pointer-events:auto}.top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:calc(var(--pad) + env(safe-area-inset-top,0px)) var(--pad) var(--pad);gap:20px}.brand{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:600;letter-spacing:-.03em}.brand svg{width:22px;height:22px;flex-shrink:0;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
@@ -27,11 +27,11 @@
     .bottom{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;padding:var(--pad) var(--pad) calc(var(--pad) + env(safe-area-inset-bottom,0px));color:var(--muted)}.bottom button{padding:8px 0;min-height:36px}.bottom b{font-weight:500;color:var(--ash)}.credit{font-size:12px}.bottom a{color:var(--ash)}
     .w{display:inline-block;white-space:nowrap}.ch{display:inline-block;opacity:0;transform:translateY(.45em) rotate(4deg);filter:blur(10px);transition:opacity .5s,transform .9s var(--ease),filter .7s;transition-delay:calc(var(--i)*6ms)}.is-active .ch{opacity:1;transform:translateY(0) rotate(0);filter:blur(0);transition-delay:calc(var(--i)*var(--s,34ms) + var(--d,0ms))}.fx{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .9s var(--ease);transition-delay:0ms}.is-active .fx{opacity:1;transform:none;transition-delay:var(--d,450ms)}
     .cursor,.cursor-dot{position:fixed;left:0;top:0;pointer-events:none;z-index:60;display:none;opacity:0;transform:translate(-50%,-50%);border-radius:50%}.cursor{width:36px;height:36px;border:1px solid rgba(255,106,19,.9);transition:width .25s,height .25s,background .25s,opacity .2s}.cursor-dot{width:4px;height:4px;background:var(--apricot)}.cursor.visible,.cursor-dot.visible{opacity:1}.cursor.over{width:64px;height:64px;background:#ff6a1310}.cursor.down{width:22px;height:22px}.tap-ring{position:fixed;z-index:4;pointer-events:none;border:1px solid var(--apricot);border-radius:50%;width:220px;height:220px;animation:tap 1s var(--ease) both}.tap-ring.second{border-color:var(--ember);animation-delay:.12s}@keyframes tap{from{transform:translate(-50%,-50%) scale(0);opacity:.65}to{transform:translate(-50%,-50%) scale(1);opacity:0}}
-    .loader{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:var(--soot);transition:opacity 1s;pointer-events:auto}.loader.leaving{opacity:0;pointer-events:none}.loader-inner{display:flex;flex-direction:column;align-items:center;gap:24px;transition:transform 1s var(--ease),opacity .8s}.loader.leaving .loader-inner{transform:scale(1.6);opacity:0}.loader-meter{width:120px;height:120px;position:relative;display:grid;place-items:center}.loader svg{position:absolute;inset:0;width:120px;height:120px;transform:rotate(-90deg)}.loader-track{stroke:var(--line)}.loader-arc{stroke:var(--ember);stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:339.3}.loader-number{font-size:34px;font-weight:300;font-variant-numeric:tabular-nums}.loader p{color:var(--muted);font-size:12px}.fallback{display:none;position:fixed;top:calc(94px + env(safe-area-inset-top,0px));left:var(--pad);right:var(--pad);max-width:45ch;z-index:6;font-size:14px;color:var(--muted);line-height:1.5}.no-webgl .fallback{display:block}.no-webgl #gl{background:radial-gradient(ellipse at 50% 40%,#69250955,transparent 65%)}.sr-only{position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}.no-script{position:fixed;z-index:50;inset:0;background:var(--soot);display:grid;place-items:center;text-align:center;padding:30px}
+    .fallback{display:none;position:fixed;top:calc(94px + env(safe-area-inset-top,0px));left:var(--pad);right:var(--pad);max-width:45ch;z-index:6;font-size:14px;color:var(--muted);line-height:1.5}.no-webgl .fallback{display:block}.no-webgl #gl{background:radial-gradient(ellipse at 50% 40%,#69250955,transparent 65%)}.sr-only{position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}.no-script{position:fixed;z-index:50;inset:0;background:var(--soot);display:grid;place-items:center;text-align:center;padding:30px}
     @media(pointer:fine){body,button,a{cursor:none}.cursor,.cursor-dot{display:block}}@media(max-width:860px){.rail{display:none}.hero{grid-template-columns:1fr;gap:18px;padding-right:var(--pad);padding-bottom:clamp(100px,15vh,140px);align-content:end;align-items:initial}.hero h1{font-size:clamp(54px,12.7vw,110px)}.hero h1 .split:last-child{margin-left:.5em}.hero .intro{font-size:14px;max-width:40ch;margin-top:8px}.outro{flex-direction:column;align-items:flex-start;right:var(--pad)}.stat h2{font-size:clamp(42px,9.8vw,82px)}.count{font-size:14px}.outro h2{font-size:clamp(34px,7.5vw,64px)}.status{font-size:11px}}
     @media(max-width:560px){.status,.credit{display:none}.hero{padding-bottom:100px}.hero h1{font-size:clamp(46px,12.2vw,68px)}.hero .intro{max-width:35ch;font-size:14px;line-height:1.6}.stat{bottom:calc(84px + env(safe-area-inset-bottom,0px));left:16px;right:16px}.stat h2{font-size:clamp(36px,9.5vw,54px);line-height:1}.count{font-size:13px;margin-left:.25em;top:-.15em}.outro{bottom:calc(72px + env(safe-area-inset-bottom,0px))}.replay{padding:10px 14px}.bottom{font-size:12px}.brand{font-size:19px}}
     @media(orientation:landscape) and (max-height:560px){.stat h2{font-size:clamp(32px,6vw,64px)}.hero{grid-template-columns:1fr minmax(180px,32%);gap:20px;padding-bottom:70px}.hero h1{font-size:clamp(44px,9vw,90px)}.hero .intro{font-size:12px;margin:0}.stat,.outro{bottom:64px}.outro{flex-direction:row;align-items:end}.outro h2{font-size:36px}.top{padding-top:14px}.bottom{padding-top:12px;padding-bottom:12px}.fallback{top:70px;font-size:12px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain,.brand svg,.status-dot,.eq i{animation:none!important}.ch{filter:none;transform:none;transition:opacity .2s!important;transition-delay:0ms!important}.fx{transform:none;transition:opacity .2s!important;transition-delay:0ms!important}.tap-ring{animation-duration:.35s}.loader-inner{transform:none!important}.cursor{transition:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain,.brand svg,.status-dot,.eq i{animation:none!important}.ch{filter:none;transform:none;transition:opacity .2s!important;transition-delay:0ms!important}.fx{transform:none;transition:opacity .2s!important;transition-delay:0ms!important}.tap-ring{animation-duration:.35s}.cursor{transition:none}}
     @media(min-width:861px){.hero h1{font-size:clamp(54px,min(10.6vw,calc((100vw - 480px)/7)),180px)}}
     .hero-intro{max-width:40ch}.research-link{display:inline-block;margin-top:22px;color:var(--apricot);font-size:14px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffb36b66;--d:900ms}.hero-intro .intro{padding-bottom:0}.outro-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.outro-actions .replay{display:inline-flex;align-items:center;justify-content:center}.replay-again{font-size:12px;color:var(--muted);padding:12px 0}.outro h2{max-width:13ch}.stat h2{font-size:clamp(38px,7.5vw,112px)}.count{font-size:clamp(13px,1.5vw,20px)}@media(max-width:860px){.hero-intro{max-width:43ch}.stat h2{font-size:clamp(38px,8.8vw,72px)}}@media(max-width:560px){.stat h2{font-size:clamp(34px,9vw,48px)}.hero-intro{max-width:35ch}.outro-actions{gap:16px}.research-link{font-size:13px;margin-top:20px}.outro h2{max-width:12ch}}
     /* Keep grain on one static viewport-sized layer instead of animating a 4x-area texture. */
@@ -40,7 +40,7 @@
   </style>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
-<body class="loading">
+<body>
   <canvas id="gl" aria-hidden="true"></canvas>
   <div class="shade" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
@@ -52,7 +52,7 @@
       <button class="sound label" type="button" aria-pressed="false" aria-label="Turn ambient sound on"><span class="sound-label">Sound off</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
     </header>
     <ul class="rail" aria-label="Story navigation"><li><button type="button" data-scroll="0" aria-label="Field" class="is-current" aria-current="step"><em>Field</em>00<i class="rail-dot"></i></button></li><li><button type="button" data-scroll="1" aria-label="Data"><em>Data</em>01<i class="rail-dot"></i></button></li><li><button type="button" data-scroll="2" aria-label="Learning"><em>Learning</em>02<i class="rail-dot"></i></button></li><li><button type="button" data-scroll="3" aria-label="Tasks"><em>Tasks</em>03<i class="rail-dot"></i></button></li><li><button type="button" data-scroll="4" aria-label="Progress"><em>Progress</em>04<i class="rail-dot"></i></button></li><li><button type="button" data-scroll="5" aria-label="Connect"><em>Connect</em>05<i class="rail-dot"></i></button></li></ul>
-    <section class="story hero" data-sec="0" aria-hidden="true" inert><h1><span class="split" data-start="0">Worlds for</span><span class="split" data-start="11">learning</span></h1><div class="hero-intro"><p class="intro split">Original training data. Worlds to learn in. We build game-engine environments for agents that plan, create, and recover — and a research loop to measure what they learn.</p><a class="research-link fx" href="https://tryworldlabs.com/memo">Read our research thesis</a></div></section>
+    <section class="story hero is-active" data-sec="0" aria-hidden="false"><h1><span class="split" data-start="0">Worlds for</span><span class="split" data-start="11">learning</span></h1><div class="hero-intro"><p class="intro split">Original training data. Worlds to learn in. We build game-engine environments for agents that plan, create, and recover — and a research loop to measure what they learn.</p><a class="research-link fx" href="https://tryworldlabs.com/memo">Read our research thesis</a></div></section>
     <section class="story stat" data-sec="1" aria-hidden="true" inert><h2><span class="split">Original training data</span><sup class="count fx" data-value="1" aria-label="Chapter one">(000)</sup></h2></section>
     <section class="story stat" data-sec="2" aria-hidden="true" inert><h2><span class="split">Game-engine learning</span><sup class="count fx" data-value="2" aria-label="Chapter two">(000)</sup></h2></section>
     <section class="story stat" data-sec="3" aria-hidden="true" inert><h2><span class="split">Long-horizon tasks</span><sup class="count fx" data-value="3" aria-label="Chapter three">(000)</sup></h2></section>
@@ -61,7 +61,6 @@
     <footer class="bottom label"><button type="button" id="share">Share</button><a class="credit" href="https://tryworldlabs.com/memo">Research by <b>Playfield Labs</b></a></footer>
   </main>
   <div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
-  <div class="loader" role="status" aria-label="Preparing the field"><div class="loader-inner"><div class="loader-meter"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle class="loader-track" cx="60" cy="60" r="54" stroke-width="1.2"/><circle class="loader-arc" cx="60" cy="60" r="54" stroke-width="1.5"/></svg><span class="loader-number" aria-hidden="true">0</span></div><p>Preparing the field</p></div></div>
   <p class="fallback" id="fallback" role="status">The light field needs WebGL and an internet connection. You can still scroll through the story. Try another browser to see the particles.</p>
   <noscript><div class="no-script"><p>This interactive field needs JavaScript. Please enable it and reopen this page.</p></div></noscript>
   <script type="module">
@@ -71,7 +70,7 @@
     const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const fine=matchMedia('(pointer: fine)');
-    let ready=false,loaded=false,fontsLoaded=false,sceneLoaded=false,active=-1,prog=0,target=0,dive=0,time=0,maxScroll=1,lastInteraction=0;
+    let active=0,prog=0,target=0,dive=0,time=0,maxScroll=1,lastInteraction=0;
     let width=innerWidth,height=innerHeight,isSmall=Math.min(width,height)<700;
     const sections=[...document.querySelectorAll('[data-sec]')],rail=[...document.querySelectorAll('[data-scroll]')];
     const ranges=[[0,.085],[.17,.31],[.31,.45],[.45,.59],[.59,.73],[.79,1]],stops=[0,.24,.38,.52,.66,.9];
@@ -103,7 +102,6 @@
       if(index>0&&index<5){const count=sections[index].querySelector('.count');count.textContent='(000)';counterStarts.set(count,performance.now()+450)}
     }
     function updateStory(now){
-      if(!ready)return;
       let next=-1;for(let i=0;i<ranges.length;i++){const [a,b]=ranges[i];if(prog>=a+(i===0?0:.012)&&prog<=b-(i===5?0:.012)){next=i;break}}
       activate(next);
       setStatus(next===0?'Scroll to sink in':next===5?'The last light':next>0?'Stay close':prog>=.73?'Almost there':'Keep drifting');
@@ -138,7 +136,7 @@
     addEventListener('pointerdown',event=>{
       lastInteraction=performance.now();
       pointer.px=event.clientX;pointer.py=event.clientY;pointer.x=event.clientX/width*2-1;pointer.y=1-event.clientY/height*2;pointer.touch=event.pointerType==='touch';pointer.tapUntil=performance.now()+600;
-      cursor.classList.add('down');if(!(event.target instanceof Element)||event.target.closest('button,a')||!ready)return;
+      cursor.classList.add('down');if(!(event.target instanceof Element)||event.target.closest('button,a'))return;
       tapRings(event.clientX,event.clientY);sceneAPI?.ripple();blip();
     },{passive:true});
     // Ashima Arts / Ian McEwan and Stefan Gustavson, MIT-licensed 3D simplex noise.
@@ -355,25 +353,22 @@
       document.querySelector('#gl').addEventListener('webglcontextlost',event=>{event.preventDefault();document.body.classList.add('no-webgl');sceneAPI=null});
       sceneAPI={render,resize,ripple,reduceQuality};render(.016,performance.now());
     }
-    const loaderStart=performance.now(),loader=document.querySelector('.loader'),loaderNumber=document.querySelector('.loader-number'),loaderArc=document.querySelector('.loader-arc');let displayedProgress=0,lastTime=performance.now(),lastRender=0,renderDue=0,healthFrames=0,healthElapsed=0,raf=0;
-    function finishLoader(){if(loaded)return;loaded=true;loaderNumber.textContent='100';loaderArc.style.strokeDashoffset=0;scrollTo({top:0,behavior:'instant'});prog=target=0;loader.classList.add('leaving');document.body.classList.remove('loading');measure();setTimeout(()=>{ready=true;document.body.dataset.ready='true'},350);setTimeout(()=>loader.remove(),1100)}
+    const sceneStart=performance.now();let lastTime=performance.now(),lastRender=0,renderDue=0,healthFrames=0,healthElapsed=0,raf=0;
     function frame(now){raf=0;if(document.hidden)return;const elapsed=(now-lastTime)/1000,dt=clamp(elapsed,0,.05);lastTime=now;time+=dt;
-      if(!loaded){const elapsed=(now-loaderStart)/1600,wanted=Math.min(fontsLoaded&&sceneLoaded?100:88,elapsed*100);displayedProgress=Math.max(displayedProgress,wanted);loaderNumber.textContent=String(Math.floor(displayedProgress));loaderArc.style.strokeDashoffset=String(339.3*(1-displayedProgress/100));if(displayedProgress>=100)finishLoader()}
       prog=reduced.matches?target:mix(prog,target,Math.min(1,dt*4.2));updateStory(now);
       if(fine.matches&&pointer.inside&&Math.hypot(cx-pointer.px,cy-pointer.py)>.05){cx=mix(cx,pointer.px,1-Math.exp(-dt*18));cy=mix(cy,pointer.py,1-Math.exp(-dt*18));cursor.style.transform=`translate3d(${cx}px,${cy}px,0) translate(-50%,-50%)`}
       const interacting=now-lastInteraction<750||Math.abs(target-prog)>.0005;
       // Text and input stay on the browser's animation clock; only the WebGL scene is paced.
       const fps=reduced.matches?15:interacting?60:30;
-      if(loaded&&sceneAPI&&now>=renderDue){sceneAPI.render(Math.min(.1,(now-lastRender)/1000),now);const interval=1000/fps;renderDue=now+interval-((now-renderDue)%interval);lastRender=now}
-      if(ready&&now-loaderStart>2500&&elapsed<.5){healthFrames++;healthElapsed+=elapsed;if(healthFrames>=45||healthElapsed>1.5){if(healthFrames>=5&&healthElapsed/healthFrames>(interacting?.027:.045))sceneAPI?.reduceQuality();healthFrames=0;healthElapsed=0}}
+      if(sceneAPI&&now>=renderDue){sceneAPI.render(Math.min(.1,(now-lastRender)/1000),now);const interval=1000/fps;renderDue=now+interval-((now-renderDue)%interval);lastRender=now}
+      if(sceneAPI&&now-sceneStart>2500&&elapsed<.5){healthFrames++;healthElapsed+=elapsed;if(healthFrames>=45||healthElapsed>1.5){if(healthFrames>=5&&healthElapsed/healthFrames>(interacting?.027:.045))sceneAPI?.reduceQuality();healthFrames=0;healthElapsed=0}}
       else{healthFrames=0;healthElapsed=0}
       raf=requestAnimationFrame(frame);
     }
     document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else{lastTime=performance.now();raf=requestAnimationFrame(frame)}});
     let resizeTimer;addEventListener('resize',()=>{measure();clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>sceneAPI?.resize(),100)},{passive:true});
-    document.fonts.ready.then(()=>fontsLoaded=true).catch(()=>fontsLoaded=true);
-    measure();raf=requestAnimationFrame(frame);
-    try{await initScene()}catch(error){document.body.classList.add('no-webgl');document.body.dataset.webgl='unavailable';console.warn('The particle field could not start.',error)}finally{sceneLoaded=true;document.body.dataset.webgl=sceneAPI?'ready':'unavailable'}
+    measure();document.body.dataset.ready='true';updateStory(performance.now());raf=requestAnimationFrame(frame);
+    try{await initScene()}catch(error){document.body.classList.add('no-webgl');document.body.dataset.webgl='unavailable';console.warn('The particle field could not start.',error)}finally{document.body.dataset.webgl=sceneAPI?'ready':'unavailable'}
   </script>
 </body>
 </html>

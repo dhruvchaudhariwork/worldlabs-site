@@ -8,6 +8,8 @@ The original sculptures follow the research itself: layered data sheets with mov
 
 `index.html` contains all homepage CSS and one inline module, with no build step, images, or videos. It can be opened directly as a local file; an internet connection is needed for the Three.js r160 CDN import and Google Fonts Geist. Ambient audio starts only after choosing Sound on. The page supports mobile layouts, keyboard navigation, reduced motion, and a readable scroll story when WebGL or the CDN is unavailable.
 
+The hero is visible in the initial HTML. There is no loading overlay, progress counter, artificial startup delay, or scroll lock; the WebGL scene initializes behind the usable page.
+
 The WebGL scene uses a bounded render resolution independent of DOM text: at most 1.1 million pixels on desktop and 480,000 on small screens. Terrain streak noise is interpolated from the vertex shader instead of recalculated per pixel. Geometry is reduced, invisible ceiling layers are skipped, and idle trail textures and settled particle buffers stop uploading. The scene targets 60 frames per second during interaction and 30 while idle (15 with reduced motion), and lowers resolution further if sustained frame delays are detected. Film grain stays on one static viewport-sized layer; rendering stops in hidden tabs.
 
 ## Files
