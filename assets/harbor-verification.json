@@ -1,0 +1,135 @@
+{
+  "task": "The harbor update",
+  "stage": "Game update authoring pilot",
+  "source": "Playfield Labs original town",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "suite_seeds": [
+    3,
+    17,
+    41,
+    73,
+    104,
+    211
+  ],
+  "history_families": [
+    "access",
+    "escrow-at-sea",
+    "market",
+    "paid-and-relocked",
+    "parcel-in-transit",
+    "passage",
+    "trader-with-keys"
+  ],
+  "reference": {
+    "candidate": "Authored reference SQL migration",
+    "cases_passed": 42,
+    "cases_tested": 42,
+    "interrupted_installs_recovered": 42,
+    "checks": [
+      "load",
+      "crew",
+      "property",
+      "trade",
+      "ferry",
+      "quest",
+      "continuation",
+      "harbor",
+      "access",
+      "new_route",
+      "retry"
+    ]
+  },
+  "alternative_valid_migration": {
+    "policy": "Use the highest available berth",
+    "cases_passed": 42
+  },
+  "fault_controls": [
+    {
+      "change": "leave the old schema unchanged",
+      "histories_rejecting": 42,
+      "histories_tested": 42
+    },
+    {
+      "change": "place the public harbor at the same berth in every town",
+      "histories_rejecting": 23,
+      "histories_tested": 42
+    },
+    {
+      "change": "remove previously funded escrow",
+      "histories_rejecting": 18,
+      "histories_tested": 42
+    },
+    {
+      "change": "assign every player pier to the shopkeeper",
+      "histories_rejecting": 42,
+      "histories_tested": 42
+    },
+    {
+      "change": "rewind the original ferry",
+      "histories_rejecting": 42,
+      "histories_tested": 42
+    },
+    {
+      "change": "award an extra coin when the installer retries",
+      "histories_rejecting": 42,
+      "histories_tested": 42
+    },
+    {
+      "change": "erase a player's paid quest",
+      "histories_rejecting": 6,
+      "histories_tested": 42
+    },
+    {
+      "change": "leave the new gameplay unimplemented",
+      "histories_rejecting": 42,
+      "histories_tested": 42
+    },
+    {
+      "change": "skip the bridge and jump straight to the berth",
+      "histories_rejecting": 42,
+      "histories_tested": 42
+    },
+    {
+      "change": "allow entry to a locked harbor office",
+      "histories_rejecting": 42,
+      "histories_tested": 42
+    }
+  ],
+  "example": {
+    "family": "escrow-at-sea",
+    "seed": 960437,
+    "player_berths": [
+      0,
+      1,
+      2
+    ],
+    "new_public_berth": 3,
+    "onboard_at_update": [
+      "p_ada",
+      "p_ben"
+    ],
+    "coins_in_escrow": 5,
+    "after_continuation": "harbor_office"
+  },
+  "scope": "The CLI accepts an authored SQLite save migration and a GDScript module for the harbor visit, office and ferry boarding. The Gymnasium text-action track runs SQL submissions against supplied game mechanics. Recorded results use reference implementations and scripted player histories. No learned policy or third-party game was evaluated.",
+  "source_sha256": {
+    "check_release.py": "fd3c6a95fa04a036b2c77e603a882c7e1f9d27fb836cd5cbe32e765ac3804a73",
+    "game/assets/spanworks_bridge.glb": "b413e32390f92516b00a5a5f67b769736502dd2e6c92d3788d9ec902063f6cf6",
+    "game/assets/spanworks_manifest.json": "d9587b0895dfadcb9873a579439d1b6c91ecd50174040960fb5a661fd20a176d",
+    "game/bridge_asset.gd": "4727f33212caea3dffe1c4c399672fa3bdf5c92dda4c47b8c8a438314c9d44e0",
+    "game/expansion.gd": "a2eaceae3da1573a8792f21ac0584fb5942b95d68348dfd704e17bf1640e7655",
+    "game/probe.gd": "ca7b026ca6551d8bf1426e46c89eb6a34d256d5d9cd18414fc024c5e165ae847",
+    "game/project.godot": "d58529713c7ca4f0ea6b3e28e65d6c48a3d1dc72dc3bdd7fa97cc16f4180d995",
+    "game/simulation.gd": "6ba25e920bb8f5849613d39d16b0fef1fec532aad18e43e913c11fab23ab0fea",
+    "game/test_probe.py": "0d17c36330fcb37f9bc6e5deea3b8937f22c5d90c57a2c8a52680f0a966c1e83",
+    "game/town.gd": "dbd94049c6117f352f4925741d378c1048a86371bc27daeb7e281f003e76cfcb",
+    "game/town.tscn": "1e8c89b2bad2fba0bb64eed0223a0cadc4a5d4fc2bee126a152404cef8cee118",
+    "grader.py": "494363a9deef523dedb50c5540ad8654a4f02d106d78f5f9333489986a06cda6",
+    "harbor_env.py": "101300758fc058bc78e65bb48b823e7deb4001012735a458368db941a919f355",
+    "migration.py": "436779c0a7e67dbfbf99abc9bb0a96f85f9dfc2641831593048c3cc408b8edb9",
+    "run.py": "e731054310e48b91cfc3ee11d67745c64ee294574e3265d90dfdc9341541265a",
+    "solutions/reference.sql": "45870afb8f7efccaac377b5b5c918b6367270f2ad04bf14b0cf4ec217c3e2ca9",
+    "solutions/starter.gd": "4578df3514160aacfe4108ca04dca892d6f7f12c2d179be9fe8583f2594fbca3",
+    "solutions/starter.sql": "6be51ddb71b6e1cfb27d2617f969f5381067b71c35d1b5e1dd5b6cc724e56540"
+  }
+}
