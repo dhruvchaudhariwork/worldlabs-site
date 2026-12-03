@@ -34,6 +34,8 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain,.brand svg,.status-dot,.eq i{animation:none!important}.ch{filter:none;transform:none;transition:opacity .2s!important;transition-delay:0ms!important}.fx{transform:none;transition:opacity .2s!important;transition-delay:0ms!important}.tap-ring{animation-duration:.35s}.loader-inner{transform:none!important}.cursor{transition:none}}
     @media(min-width:861px){.hero h1{font-size:clamp(54px,min(10.6vw,calc((100vw - 480px)/7)),180px)}}
     .hero-intro{max-width:40ch}.research-link{display:inline-block;margin-top:22px;color:var(--apricot);font-size:14px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffb36b66;--d:900ms}.hero-intro .intro{padding-bottom:0}.outro-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.outro-actions .replay{display:inline-flex;align-items:center;justify-content:center}.replay-again{font-size:12px;color:var(--muted);padding:12px 0}.outro h2{max-width:13ch}.stat h2{font-size:clamp(38px,7.5vw,112px)}.count{font-size:clamp(13px,1.5vw,20px)}@media(max-width:860px){.hero-intro{max-width:43ch}.stat h2{font-size:clamp(38px,8.8vw,72px)}}@media(max-width:560px){.stat h2{font-size:clamp(34px,9vw,48px)}.hero-intro{max-width:35ch}.outro-actions{gap:16px}.research-link{font-size:13px;margin-top:20px}.outro h2{max-width:12ch}}
+    /* Keep grain on one static viewport-sized layer instead of animating a 4x-area texture. */
+    .grain{inset:0;animation:none;opacity:.045}.cursor,.cursor-dot{will-change:transform}
   </style>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
@@ -68,7 +70,7 @@
     const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const fine=matchMedia('(pointer: fine)');
-    let ready=false,loaded=false,fontsLoaded=false,sceneLoaded=false,active=-1,prog=0,target=0,dive=0,time=0,maxScroll=1;
+    let ready=false,loaded=false,fontsLoaded=false,sceneLoaded=false,active=-1,prog=0,target=0,dive=0,time=0,maxScroll=1,lastInteraction=0;
     let width=innerWidth,height=innerHeight,isSmall=Math.min(width,height)<700;
     const sections=[...document.querySelectorAll('[data-sec]')],rail=[...document.querySelectorAll('[data-scroll]')];
     const ranges=[[0,.085],[.17,.31],[.31,.45],[.45,.59],[.59,.73],[.79,1]],stops=[0,.24,.38,.52,.66,.9];
@@ -107,7 +109,7 @@
       for(const [element,start] of counterStarts){if(!element.closest('.story').classList.contains('is-active')){counterStarts.delete(element);continue}const p=clamp((now-start)/1300),value=Number(element.dataset.value);element.textContent=`(${String(Math.round(value*(1-(1-p)**3))).padStart(3,'0')})`;if(p===1)counterStarts.delete(element)}
     }
     function measure(){width=innerWidth;height=innerHeight;maxScroll=Math.max(1,document.documentElement.scrollHeight-height);target=clamp(scrollY/maxScroll)}
-    addEventListener('scroll',()=>target=clamp(scrollY/maxScroll),{passive:true});
+    addEventListener('scroll',()=>{target=clamp(scrollY/maxScroll);lastInteraction=performance.now()},{passive:true});
     function goTo(index){scrollTo({top:stops[index]*maxScroll,behavior:reduced.matches?'instant':'smooth'})}
     rail.forEach(button=>button.addEventListener('click',()=>goTo(Number(button.dataset.scroll))));
     document.querySelectorAll('[data-home]').forEach(button=>button.addEventListener('click',event=>{event.preventDefault();goTo(0)}));
@@ -126,13 +128,14 @@
     }
     const soundButton=document.querySelector('.sound');soundButton.addEventListener('click',async()=>{try{if(!audio)makeAudio();await audio.resume();audioOn=!audioOn;master.gain.setTargetAtTime(audioOn?.14:0,audio.currentTime,.5);soundButton.setAttribute('aria-pressed',String(audioOn));soundButton.setAttribute('aria-label',audioOn?'Turn ambient sound off':'Turn ambient sound on');document.querySelector('.sound-label').textContent=audioOn?'Sound on':'Sound off'}catch{document.querySelector('.sound-label').textContent='Sound unavailable'}});
     function blip(){if(!audioOn||!audio)return;const now=audio.currentTime,oscillator=audio.createOscillator(),volume=audio.createGain();oscillator.type='sine';oscillator.frequency.setValueAtTime(740+Math.random()*200,now);oscillator.frequency.exponentialRampToValueAtTime(220,now+.6);volume.gain.setValueAtTime(0,now);volume.gain.linearRampToValueAtTime(.12,now+.025);volume.gain.exponentialRampToValueAtTime(.0001,now+.85);oscillator.connect(volume).connect(master);oscillator.start(now);oscillator.stop(now+.86)}
-    addEventListener('pointermove',event=>{pointer.px=event.clientX;pointer.py=event.clientY;pointer.x=event.clientX/width*2-1;pointer.y=1-event.clientY/height*2;pointer.touch=event.pointerType==='touch';pointer.inside=!pointer.touch;if(fine.matches&&!pointer.touch){cursor.classList.add('visible');dot.classList.add('visible')}},{passive:true});
+    addEventListener('pointermove',event=>{lastInteraction=performance.now();pointer.px=event.clientX;pointer.py=event.clientY;pointer.x=event.clientX/width*2-1;pointer.y=1-event.clientY/height*2;pointer.touch=event.pointerType==='touch';pointer.inside=!pointer.touch;if(fine.matches&&!pointer.touch){cursor.classList.add('visible');dot.classList.add('visible');dot.style.transform=`translate3d(${pointer.px}px,${pointer.py}px,0) translate(-50%,-50%)`}},{passive:true});
     document.addEventListener('pointerleave',()=>{pointer.inside=false;cursor.classList.remove('visible');dot.classList.remove('visible')});
     addEventListener('pointerover',event=>{cursor.classList.toggle('over',event.target instanceof Element&&!!event.target.closest('button,a'))},{passive:true});
     addEventListener('pointerup',()=>cursor.classList.remove('down'),{passive:true});addEventListener('pointercancel',()=>{cursor.classList.remove('down');pointer.inside=false},{passive:true});
     function tapRings(x,y){for(let i=0;i<2;i++){const ring=document.createElement('div');ring.className=`tap-ring${i?' second':''}`;ring.style.left=`${x}px`;ring.style.top=`${y}px`;ring.setAttribute('aria-hidden','true');document.body.append(ring);ring.addEventListener('animationend',()=>ring.remove(),{once:true})}}
     let sceneAPI=null;
     addEventListener('pointerdown',event=>{
+      lastInteraction=performance.now();
       pointer.px=event.clientX;pointer.py=event.clientY;pointer.x=event.clientX/width*2-1;pointer.y=1-event.clientY/height*2;pointer.touch=event.pointerType==='touch';pointer.tapUntil=performance.now()+600;
       cursor.classList.add('down');if(!(event.target instanceof Element)||event.target.closest('button,a')||!ready)return;
       tapRings(event.clientX,event.clientY);sceneAPI?.ripple();blip();
@@ -164,10 +167,13 @@
     `;
     async function initScene(){
       const THREE=await import('three');
-      const renderer=new THREE.WebGLRenderer({canvas:document.querySelector('#gl'),antialias:!isSmall,alpha:false,powerPreference:'high-performance'});
-      renderer.setClearColor(0x0b0705,1);renderer.setPixelRatio(Math.min(devicePixelRatio,isSmall?1.6:2));renderer.setSize(width,height);
+      const renderer=new THREE.WebGLRenderer({canvas:document.querySelector('#gl'),antialias:false,alpha:false,powerPreference:'high-performance'});
+      // The scene has its own pixel budget. Retina text stays at native resolution in the DOM.
+      let quality=1;
+      function pixelRatio(){const small=Math.min(width,height)<700,budget=small?480000:1100000;return Math.min(devicePixelRatio,small?1.25:1.35,Math.sqrt(budget/(width*height)))*quality}
+      renderer.setClearColor(0x0b0705,1);renderer.setPixelRatio(pixelRatio());renderer.setSize(width,height);
       const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(width/height<.8?62:55,width/height,.1,200);scene.add(camera);
-      const raycaster=new THREE.Raycaster(),plane=new THREE.Plane(),hit=new THREE.Vector3(),up=new THREE.Vector3(0,1,0),look=new THREE.Vector3();
+      const raycaster=new THREE.Raycaster(),plane=new THREE.Plane(),hit=new THREE.Vector3(),up=new THREE.Vector3(0,1,0),look=new THREE.Vector3(),pointerVector=new THREE.Vector2();
       let randomSeed=79331;const rand=()=>{randomSeed=(Math.imul(randomSeed,1664525)+1013904223)>>>0;return randomSeed/4294967296};
       const fieldGLSL=`${noiseGLSL}
         uniform float uTime,uTravel,uPR,uFlip,uBase,uSeed,uSide,uCenter,uVis;
@@ -183,22 +189,22 @@
       `;
       const fields=[];
       function makeField(flip,base,seed,side){
-        const size=isSmall?256:384,canvas=document.createElement('canvas');canvas.width=canvas.height=size;
+        const size=isSmall?192:256,canvas=document.createElement('canvas');canvas.width=canvas.height=size;
         const context=canvas.getContext('2d');context.fillStyle='#000';context.fillRect(0,0,size,size);
         const texture=new THREE.CanvasTexture(canvas);texture.minFilter=texture.magFilter=THREE.LinearFilter;texture.generateMipmaps=false;
         const uniforms={uTime:{value:0},uTravel:{value:0},uPR:{value:renderer.getPixelRatio()},uFlip:{value:flip},uBase:{value:base},uSeed:{value:seed},uSide:{value:side},uCenter:{value:0},uVis:{value:side?0:1},uTrail:{value:texture},uRip:{value:Array.from({length:6},()=>new THREE.Vector4(0,0,-1000,0))}};
-        const segs=isSmall?140:300,geometry=new THREE.PlaneGeometry(84,100,segs,Math.round(segs*1.2));geometry.rotateX(-Math.PI/2);geometry.translate(0,0,-28);
+        const segs=isSmall?72:112,geometry=new THREE.PlaneGeometry(84,100,segs,Math.round(segs*1.2));geometry.rotateX(-Math.PI/2);geometry.translate(0,0,-28);
         const material=new THREE.ShaderMaterial({uniforms,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,extensions:{derivatives:true},vertexShader:`${fieldGLSL}
-          varying vec3 vNormal,vWorld;varying float vH,vGlow,vTrail,vFade;
+          varying vec3 vNormal,vWorld;varying float vH,vGlow,vTrail,vFade,vStreak;
           void main(){vec3 sampleH=fieldHeight(position.xz);float y=uBase+uFlip*(sampleH.x+fieldCurve(position.x));vec3 p=vec3(position.x,y,position.z);
             vec3 tx=vec3(.4,fieldY(position.xz+vec2(.4,0.))-y,0.),tz=vec3(0.,fieldY(position.xz+vec2(0.,.4))-y,.4);vNormal=normalize(cross(tz,tx));vWorld=p;vH=sampleH.x;vGlow=sampleH.y;vTrail=sampleH.z;
+            float zz=p.z-uTravel;vStreak=clamp(.5+.35*snoise(vec3(p.x*.55+uSeed,zz*.09,uTime*.05))+.2*snoise(vec3(p.x*1.9,zz*.22+uSeed,uTime*.08)),0.,1.);
             vec4 mv=modelViewMatrix*vec4(p,1.);float depth=-mv.z;vFade=(1.-smoothstep(10.,52.,depth))*smoothstep(.8,5.,depth)*sideMask(p.x);gl_Position=projectionMatrix*mv;}
-        `,fragmentShader:`${noiseGLSL}
-          uniform float uTime,uTravel,uSeed,uVis;varying vec3 vNormal,vWorld;varying float vH,vGlow,vTrail,vFade;
-          void main(){vec3 V=normalize(cameraPosition-vWorld),N=normalize(vNormal);if(dot(N,V)<0.)N=-N;
-            float fres=pow(1.-max(dot(N,V),0.),3.),diff=max(dot(N,normalize(vec3(-.35,.85,.4))),0.),ridge=smoothstep(.3,2.,vH),zz=vWorld.z-uTravel;
-            float s1=snoise(vec3(vWorld.x*.55+uSeed,zz*.09,uTime*.05)),s2=snoise(vec3(vWorld.x*1.9,zz*.22+uSeed,uTime*.08)),streak=clamp(.5+.35*s1+.2*s2,0.,1.);
-            float glow=min((.22+fres*.85+pow(diff,3.)*.25+ridge*.35)*(.35+streak*.95),1.35);
+        `,fragmentShader:`
+          uniform float uTime,uVis;varying vec3 vNormal,vWorld;varying float vH,vGlow,vTrail,vFade,vStreak;
+          void main(){if(vFade*uVis<.003)discard;vec3 V=normalize(cameraPosition-vWorld),N=normalize(vNormal);if(dot(N,V)<0.)N=-N;
+            float fres=pow(1.-max(dot(N,V),0.),3.),diff=max(dot(N,normalize(vec3(-.35,.85,.4))),0.),ridge=smoothstep(.3,2.,vH);
+            float glow=min((.22+fres*.85+pow(diff,3.)*.25+ridge*.35)*(.35+vStreak*.95),1.35);
             vec3 ember=vec3(1.,.42,.08),pale=vec3(1.,.8,.55),silk=mix(vec3(.32,.075,.015),ember,clamp(glow*1.3,0.,1.));silk=mix(silk,pale,smoothstep(.85,1.6,glow))*glow*.9;
             float k=vH*3.2,fw=max(fwidth(k),.0001),line=1.-min(abs(fract(k)-.5)/(fw*1.25),1.);line*=1.-smoothstep(.35,1.,fw);
             float reveal=clamp(smoothstep(0.,.55,vTrail)+vGlow*.7,0.,1.);vec3 iri=.5+.5*cos(6.2831*(vec3(0.,.33,.67)+vH*.32+vTrail*.5+uTime*.04));
@@ -206,7 +212,7 @@
             gl_FragColor=vec4((silk*(1.-vTrail*.65)*(1.-edge*.55)+hover)*vFade*uVis,1.);}
         `});
         const mesh=new THREE.Mesh(geometry,material);mesh.frustumCulled=false;scene.add(mesh);
-        const rows=Math.round((isSmall?70:115)*(side?.8:1)),positions=new Float32Array(rows*rows*3),randoms=new Float32Array(rows*rows);
+        const rows=Math.round((isSmall?48:76)*(side?.8:1)),positions=new Float32Array(rows*rows*3),randoms=new Float32Array(rows*rows);
         for(let i=0;i<rows*rows;i++){const x=i%rows,z=Math.floor(i/rows);positions[i*3]=-42+(x+rand())/rows*84;positions[i*3+2]=-78+(z+rand())/rows*100;randoms[i]=rand()}
         const pointsGeometry=new THREE.BufferGeometry();pointsGeometry.setAttribute('position',new THREE.BufferAttribute(positions,3));pointsGeometry.setAttribute('aRand',new THREE.BufferAttribute(randoms,1));
         const pointsMaterial=new THREE.ShaderMaterial({uniforms,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:`${fieldGLSL}
@@ -216,7 +222,7 @@
             vRand=aRand;vGlow=result.y;vTrail=result.z;vTwinkle=.5+.5*sin(uTime*(.8+aRand*1.6)+aRand*90.);}
         `,fragmentShader:`varying float vRand,vFade,vGlow,vTwinkle,vTrail;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;float soft=pow(1.-d*d,1.6);vec3 colour=mix(vec3(1.,.55,.16),vec3(1.,.86,.6),vRand);gl_FragColor=vec4(colour,soft*vFade*(.35+.65*vTwinkle)*(1.+vGlow)*(1.-vTrail*.5));}`});
         const points=new THREE.Points(pointsGeometry,pointsMaterial);points.frustumCulled=false;scene.add(points);
-        const field={uniforms,canvas,context,texture,size,previous:null,rippleIndex:0,side};fields.push(field);return field;
+        const field={uniforms,canvas,context,texture,size,mesh,points,previous:null,rippleIndex:0,side,lastTrailUpdate:0,lastTrailPaint:-Infinity,trailDirty:false};fields.push(field);return field;
       }
       const floor=makeField(1,0,0,0),ceiling=makeField(-1,7.4,13.7,1);
       const dustCount=isSmall?700:1600,dustPos=new Float32Array(dustCount*3),dustRandom=new Float32Array(dustCount);
@@ -243,9 +249,9 @@
       const sculptureUniforms={uTime:{value:0},uPR:{value:renderer.getPixelRatio()},uAspect:{value:width/height},uMouse:{value:new THREE.Vector2()},uHover:{value:0},uPulse:{value:0},uAlpha:{value:.32},uButterfly:{value:0}};
       const sculptureMaterial=new THREE.ShaderMaterial({uniforms:sculptureUniforms,transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,vertexShader:`uniform float uTime,uPR,uAspect,uHover,uPulse,uAlpha,uButterfly;uniform vec2 uMouse;attribute float aRand;varying float vRand,vBulge,vAlpha;void main(){vec3 p=position;p+=sin(vec3(aRand*73.,aRand*47.,aRand*23.)+uTime*.7)*.025;float flap=sin(uTime*2.4)*.6;p.z+=abs(p.x)*flap*.85*uButterfly;p.x*=1.-abs(flap)*.22*uButterfly;p+=normalize(p+vec3(.0001))*uPulse*(.35+aRand)*.9;vec4 mv=modelViewMatrix*vec4(p,1.);vec4 projected=projectionMatrix*mv;vec2 ndc=projected.xy/max(.01,projected.w),d=(ndc-uMouse)*vec2(uAspect,1.);float g=exp(-dot(d,d)/.045)*uHover;mv.xy+=d*g*.55*(-mv.z)*.52;gl_Position=projectionMatrix*mv;gl_PointSize=clamp((.6+aRand*1.4)*uPR*26./max(.1,-mv.z),1.,22.);vRand=aRand;vBulge=g;vAlpha=uAlpha;}`,fragmentShader:`uniform float uTime;varying float vRand,vBulge,vAlpha;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;float soft=pow(1.-r*r,1.6),twinkle=.55+.45*(.5+.5*sin(uTime*(.8+vRand)+vRand*81.));vec3 colour=mix(vec3(1.,.38,.06),vec3(1.,.88,.7),clamp(vRand*vRand*vRand+vBulge*.25,0.,1.));gl_FragColor=vec4(colour,soft*twinkle*vAlpha*.55);}`});
       const sculpture=new THREE.Points(sculptureGeometry,sculptureMaterial);sculpture.frustumCulled=false;sculpture.renderOrder=10;
-      const rig=new THREE.Group();rig.position.set(0,.6,-7.5);rig.add(sculpture);camera.add(rig);let spin=0,rigScale=1,rigY=.6,pulse=0;
+      const rig=new THREE.Group();rig.position.set(0,.6,-7.5);rig.add(sculpture);camera.add(rig);let spin=0,rigScale=1,rigY=.6,pulse=0,morphShape='scatter',morphing=false;
       function pointerHit(field){
-        raycaster.setFromCamera(new THREE.Vector2(pointer.x,pointer.y),camera);
+        raycaster.setFromCamera(pointerVector.set(pointer.x,pointer.y),camera);
         if(field.side&&(raycaster.ray.direction.y<=0||field.uniforms.uVis.value<.05))return null;
         if(!field.side&&raycaster.ray.direction.y>=0)return null;
         plane.set(up,-(field.side?6.2:.4-2*dive));
@@ -253,10 +259,15 @@
         return{x:(hit.x+42)/84*field.size,y:(1-(hit.z+78)/100)*field.size,worldX:hit.x,worldZ:hit.z};
       }
       function paintTrail(field,dt,now){
-        const {context:ctx,size}=field;ctx.fillStyle=`rgba(0,0,0,${1-Math.exp(-dt*.6)})`;ctx.fillRect(0,0,size,size);
+        // Canvas uploads run only while a trail exists, and at most 30 times per second.
+        if(now-field.lastTrailUpdate<1000/30)return;
         const point=(pointer.inside||now<pointer.tapUntil)?pointerHit(field):null;
+        if(!point&&!field.trailDirty)return;
+        const {context:ctx,size}=field,elapsed=Math.min(.15,(now-field.lastTrailUpdate)/1000);field.lastTrailUpdate=now;
+        if(!point&&now-field.lastTrailPaint>8000){ctx.fillStyle='#000';ctx.fillRect(0,0,size,size);field.trailDirty=false;field.previous=null;field.texture.needsUpdate=true;return}
+        ctx.fillStyle=`rgba(0,0,0,${1-Math.exp(-elapsed*.6)})`;ctx.fillRect(0,0,size,size);
         if(point){const r=3.6/84*size,previous=field.previous;let steps=1;if(previous){const distance=Math.hypot(point.x-previous.x,point.y-previous.y);if(distance<size*.25)steps=Math.max(1,Math.ceil(distance/(r*.3)));else field.previous=null}
-          for(let i=1;i<=steps;i++){const x=field.previous?mix(field.previous.x,point.x,i/steps):point.x,y=field.previous?mix(field.previous.y,point.y,i/steps):point.y;const gradient=ctx.createRadialGradient(x,y,0,x,y,r);gradient.addColorStop(0,'rgba(255,255,255,.1)');gradient.addColorStop(.5,'rgba(255,255,255,.055)');gradient.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gradient;ctx.fillRect(x-r,y-r,r*2,r*2)}field.previous=point;
+          for(let i=1;i<=steps;i++){const x=field.previous?mix(field.previous.x,point.x,i/steps):point.x,y=field.previous?mix(field.previous.y,point.y,i/steps):point.y;const gradient=ctx.createRadialGradient(x,y,0,x,y,r);gradient.addColorStop(0,'rgba(255,255,255,.1)');gradient.addColorStop(.5,'rgba(255,255,255,.055)');gradient.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gradient;ctx.fillRect(x-r,y-r,r*2,r*2)}field.previous=point;field.lastTrailPaint=now;field.trailDirty=true;
         }else field.previous=null;field.texture.needsUpdate=true;
       }
       function render(dt,now){
@@ -265,31 +276,39 @@
         const mx=pointer.touch||reduced.matches?0:pointer.sx,my=pointer.touch||reduced.matches?0:pointer.sy;
         camera.position.set(mx*(1.2-dive*.4),mix(10.5,3.7,dive)+my*.5+(reduced.matches?0:Math.sin(time*.5)*.15*dive),mix(24,9,dive));look.set(mx*.6,mix(.5,3.5,dive),-14);camera.lookAt(look);camera.updateMatrixWorld();
         floor.uniforms.uBase.value=-2*dive;floor.uniforms.uCenter.value=dive;ceiling.uniforms.uVis.value=dive*.85;
-        for(const field of fields){field.uniforms.uTime.value=time;field.uniforms.uTravel.value=travel;paintTrail(field,dt,now)}dustUniforms.uTime.value=time;dustUniforms.uTravel.value=travel;dustUniforms.uVis.value=mix(.3,1,dive);
+        for(const field of fields){const visible=field.uniforms.uVis.value>.005;field.mesh.visible=field.points.visible=visible;if(!visible){field.previous=null;continue}field.uniforms.uTime.value=time;field.uniforms.uTravel.value=travel;paintTrail(field,dt,now)}dustUniforms.uTime.value=time;dustUniforms.uTravel.value=travel;dustUniforms.uVis.value=mix(.3,1,dive);
         const shape=active>0?shapes[active]:'scatter',destination=shapeTargets[shape];
-        for(let i=0;i<count;i++){const factor=1-Math.pow(1-speeds[i],dt*60),j=i*3;positions[j]+=(destination[j]-positions[j])*factor;positions[j+1]+=(destination[j+1]-positions[j+1])*factor;positions[j+2]+=(destination[j+2]-positions[j+2])*factor}positionAttribute.needsUpdate=true;
+        if(shape!==morphShape){morphShape=shape;morphing=true}
+        if(morphing){let maxError=0;for(let i=0;i<count;i++){const factor=1-Math.pow(1-speeds[i],dt*60),j=i*3;for(let axis=0;axis<3;axis++){const delta=destination[j+axis]-positions[j+axis];positions[j+axis]+=delta*factor;maxError=Math.max(maxError,Math.abs(delta))}}if(maxError<.001){positions.set(destination);morphing=false}positionAttribute.needsUpdate=true}
         const spinning=shape==='ring'||shape==='gem';if(spinning&&!reduced.matches)spin+=dt*.45;else spin=mix(spin,Math.round(spin/(Math.PI*2))*Math.PI*2,1-Math.exp(-dt*1.5));
         const tilt={scatter:0,flower:-.35,ring:.42,butterfly:.15,gem:.22,halo:-.35}[shape];rig.rotation.x=mix(rig.rotation.x,tilt-my*.25,1-Math.exp(-dt*3));rig.rotation.y=spin+(reduced.matches?0:Math.sin(time*.4)*.3)+mx*.45;
         const portrait=width/height<1,outro=shape==='halo';rigScale=mix(rigScale,(portrait?clamp(width/height*1.25,.52,.9):1)*(outro?.82:1),1-Math.exp(-dt*4));rig.scale.setScalar(rigScale);rigY=mix(rigY,(portrait?.95:.6)+(outro?(portrait?.35:.2):0),1-Math.exp(-dt*4));rig.position.y=rigY;
         pulse*=Math.pow(.04,dt);sculptureUniforms.uPulse.value=pulse;sculptureUniforms.uTime.value=time;sculptureUniforms.uAlpha.value=mix(sculptureUniforms.uAlpha.value,shape==='scatter'?.32:1,1-Math.exp(-dt*3));sculptureUniforms.uButterfly.value=mix(sculptureUniforms.uButterfly.value,shape==='butterfly'?1:0,1-Math.exp(-dt*4));
-        sculptureUniforms.uMouse.value.lerp(new THREE.Vector2(pointer.x,pointer.y),mouseFactor);sculptureUniforms.uHover.value=mix(sculptureUniforms.uHover.value,pointer.inside&&!pointer.touch&&!reduced.matches?1:0,1-Math.exp(-dt*2.5));
+        sculptureUniforms.uMouse.value.lerp(pointerVector.set(pointer.x,pointer.y),mouseFactor);sculptureUniforms.uHover.value=mix(sculptureUniforms.uHover.value,pointer.inside&&!pointer.touch&&!reduced.matches?1:0,1-Math.exp(-dt*2.5));
         renderer.render(scene,camera);
       }
-      function resize(){camera.aspect=width/height;camera.fov=width/height<.8?62:55;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,Math.min(width,height)<700?1.6:2));renderer.setSize(width,height);sculptureUniforms.uAspect.value=width/height;for(const field of fields)field.uniforms.uPR.value=renderer.getPixelRatio();sculptureUniforms.uPR.value=dustUniforms.uPR.value=renderer.getPixelRatio();fields.forEach(field=>field.previous=null)}
+      function resize(){camera.aspect=width/height;camera.fov=width/height<.8?62:55;camera.updateProjectionMatrix();renderer.setPixelRatio(pixelRatio());renderer.setSize(width,height);sculptureUniforms.uAspect.value=width/height;for(const field of fields)field.uniforms.uPR.value=renderer.getPixelRatio();sculptureUniforms.uPR.value=dustUniforms.uPR.value=renderer.getPixelRatio();fields.forEach(field=>field.previous=null)}
+      function reduceQuality(){if(quality<=.65)return;quality=Math.max(.65,quality*.85);resize()}
       function ripple(){pulse+=reduced.matches?.3:.9;for(const field of fields){const point=pointerHit(field);if(!point)continue;field.uniforms.uRip.value[field.rippleIndex].set(point.worldX,point.worldZ,time,1);field.rippleIndex=(field.rippleIndex+1)%6;break}}
       document.querySelector('#gl').addEventListener('webglcontextlost',event=>{event.preventDefault();document.body.classList.add('no-webgl');sceneAPI=null});
-      sceneAPI={render,resize,ripple};render(.016,performance.now());
+      sceneAPI={render,resize,ripple,reduceQuality};render(.016,performance.now());
     }
-    const loaderStart=performance.now(),loader=document.querySelector('.loader'),loaderNumber=document.querySelector('.loader-number'),loaderArc=document.querySelector('.loader-arc');let displayedProgress=0,lastTime=performance.now(),raf=0;
+    const loaderStart=performance.now(),loader=document.querySelector('.loader'),loaderNumber=document.querySelector('.loader-number'),loaderArc=document.querySelector('.loader-arc');let displayedProgress=0,lastTime=performance.now(),lastRender=0,renderDue=0,healthFrames=0,healthElapsed=0,raf=0;
     function finishLoader(){if(loaded)return;loaded=true;loaderNumber.textContent='100';loaderArc.style.strokeDashoffset=0;scrollTo({top:0,behavior:'instant'});prog=target=0;loader.classList.add('leaving');document.body.classList.remove('loading');measure();setTimeout(()=>{ready=true;document.body.dataset.ready='true'},350);setTimeout(()=>loader.remove(),1100)}
-    function frame(now){raf=0;if(document.hidden)return;const dt=clamp((now-lastTime)/1000,0,.05);lastTime=now;time+=dt;
+    function frame(now){raf=0;if(document.hidden)return;const elapsed=(now-lastTime)/1000,dt=clamp(elapsed,0,.05);lastTime=now;time+=dt;
       if(!loaded){const elapsed=(now-loaderStart)/1600,wanted=Math.min(fontsLoaded&&sceneLoaded?100:88,elapsed*100);displayedProgress=Math.max(displayedProgress,wanted);loaderNumber.textContent=String(Math.floor(displayedProgress));loaderArc.style.strokeDashoffset=String(339.3*(1-displayedProgress/100));if(displayedProgress>=100)finishLoader()}
       prog=reduced.matches?target:mix(prog,target,Math.min(1,dt*4.2));updateStory(now);
-      if(fine.matches){cx=mix(cx,pointer.px,1-Math.exp(-dt*14));cy=mix(cy,pointer.py,1-Math.exp(-dt*14));cursor.style.left=`${cx}px`;cursor.style.top=`${cy}px`;dot.style.left=`${pointer.px}px`;dot.style.top=`${pointer.py}px`}
-      sceneAPI?.render(dt,now);raf=requestAnimationFrame(frame);
+      if(fine.matches&&pointer.inside&&Math.hypot(cx-pointer.px,cy-pointer.py)>.05){cx=mix(cx,pointer.px,1-Math.exp(-dt*18));cy=mix(cy,pointer.py,1-Math.exp(-dt*18));cursor.style.transform=`translate3d(${cx}px,${cy}px,0) translate(-50%,-50%)`}
+      const interacting=now-lastInteraction<750||Math.abs(target-prog)>.0005;
+      // Text and input stay on the browser's animation clock; only the WebGL scene is paced.
+      const fps=reduced.matches?15:interacting?60:30;
+      if(loaded&&sceneAPI&&now>=renderDue){sceneAPI.render(Math.min(.1,(now-lastRender)/1000),now);const interval=1000/fps;renderDue=now+interval-((now-renderDue)%interval);lastRender=now}
+      if(ready&&now-loaderStart>2500&&elapsed<.5){healthFrames++;healthElapsed+=elapsed;if(healthFrames>=45||healthElapsed>1.5){if(healthFrames>=5&&healthElapsed/healthFrames>(interacting?.027:.045))sceneAPI?.reduceQuality();healthFrames=0;healthElapsed=0}}
+      else{healthFrames=0;healthElapsed=0}
+      raf=requestAnimationFrame(frame);
     }
     document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else{lastTime=performance.now();raf=requestAnimationFrame(frame)}});
-    addEventListener('resize',()=>{measure();sceneAPI?.resize()},{passive:true});
+    let resizeTimer;addEventListener('resize',()=>{measure();clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>sceneAPI?.resize(),100)},{passive:true});
     document.fonts.ready.then(()=>fontsLoaded=true).catch(()=>fontsLoaded=true);
     measure();raf=requestAnimationFrame(frame);
     try{await initScene()}catch(error){document.body.classList.add('no-webgl');document.body.dataset.webgl='unavailable';console.warn('The particle field could not start.',error)}finally{sceneLoaded=true;document.body.dataset.webgl=sceneAPI?'ready':'unavailable'}
