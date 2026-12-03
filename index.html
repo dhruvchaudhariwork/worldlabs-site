@@ -36,6 +36,7 @@
     .hero-intro{max-width:40ch}.research-link{display:inline-block;margin-top:22px;color:var(--apricot);font-size:14px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffb36b66;--d:900ms}.hero-intro .intro{padding-bottom:0}.outro-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.outro-actions .replay{display:inline-flex;align-items:center;justify-content:center}.replay-again{font-size:12px;color:var(--muted);padding:12px 0}.outro h2{max-width:13ch}.stat h2{font-size:clamp(38px,7.5vw,112px)}.count{font-size:clamp(13px,1.5vw,20px)}@media(max-width:860px){.hero-intro{max-width:43ch}.stat h2{font-size:clamp(38px,8.8vw,72px)}}@media(max-width:560px){.stat h2{font-size:clamp(34px,9vw,48px)}.hero-intro{max-width:35ch}.outro-actions{gap:16px}.research-link{font-size:13px;margin-top:20px}.outro h2{max-width:12ch}}
     /* Keep grain on one static viewport-sized layer instead of animating a 4x-area texture. */
     .grain{inset:0;animation:none;opacity:.045}.cursor,.cursor-dot{will-change:transform}
+    .brand svg{animation:none}
   </style>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
@@ -46,7 +47,7 @@
   <div id="scroll-space" aria-hidden="true"></div>
   <main class="ui" aria-label="Playfield Labs research">
     <header class="top">
-      <a class="brand" href="#" data-home aria-label="Playfield Labs, return to the field"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="#ff6a13" stroke-width="1.2"><ellipse cx="12" cy="6.5" rx="2.6" ry="5"/><ellipse cx="12" cy="6.5" rx="2.6" ry="5" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.5" rx="2.6" ry="5" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.5" rx="2.6" ry="5" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.5" rx="2.6" ry="5" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="1.6" fill="#ffb36b"/></svg><span>playfield labs</span></a>
+      <a class="brand" href="#" data-home aria-label="Playfield Labs, return to the field"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 20.3 7.3v9.4L12 21.5l-8.3-4.8V7.3L12 2.5Zm-8.3 4.8L12 12.1l8.3-4.8M12 12.1v9.4" stroke="#ff6a13" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12.1" r="1.7" fill="#ffb36b"/></svg><span>playfield labs</span></a>
       <div class="status label" aria-hidden="true"><i class="status-dot"></i><span class="status-copy">Scroll to sink in</span></div>
       <button class="sound label" type="button" aria-pressed="false" aria-label="Turn ambient sound on"><span class="sound-label">Sound off</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
     </header>
@@ -74,7 +75,7 @@
     let width=innerWidth,height=innerHeight,isSmall=Math.min(width,height)<700;
     const sections=[...document.querySelectorAll('[data-sec]')],rail=[...document.querySelectorAll('[data-scroll]')];
     const ranges=[[0,.085],[.17,.31],[.31,.45],[.45,.59],[.59,.73],[.79,1]],stops=[0,.24,.38,.52,.66,.9];
-    const shapes=['scatter','flower','ring','butterfly','gem','halo'];
+    const shapes=['scatter','dataset','world','planning','verification','system'];
     const pointer={x:0,y:0,sx:0,sy:0,px:width/2,py:height/2,inside:false,tapUntil:0,touch:false};
     const cursor=document.querySelector('.cursor'),dot=document.querySelector('.cursor-dot');let cx=width/2,cy=height/2;
     let statusTarget='Scroll to sink in',pendingStatus='',statusTimer;
@@ -233,23 +234,84 @@
       const dust=new THREE.Points(dustGeometry,dustMaterial);dust.frustumCulled=false;scene.add(dust);
       // Target clouds are precomputed once. Morphing only updates one DynamicDrawUsage position buffer.
       const count=isSmall?4200:7500,shapeTargets={},positions=new Float32Array(count*3),speeds=new Float32Array(count),randoms=new Float32Array(count);
-      function flower(){const kind=rand(),theta=rand()*Math.PI*2;if(kind<.07){const a=rand()*Math.PI*2,r=.22+rand()*.4;return[Math.cos(a)*r,Math.sin(a)*r,.25+rand()*.48]}if(kind<.17){const a=rand()*Math.PI*2,r=Math.sqrt(rand())*.33;return[Math.cos(a)*r,Math.sin(a)*r,.2+rand()*.1]}
-        const inner=kind<.42,angle=theta+(inner?Math.PI/6:0),outer=2.15*(.18+.82*Math.pow(Math.abs(Math.cos(3*theta)),.75)),q=outer*Math.pow(rand(),.33)*(inner?1.35*.62:1);return[Math.cos(angle)*q,Math.sin(angle)*q,(q/2.15)**2*.55-.15+(inner?.28:0)+(rand()-.5)*.045]}
-      function ring(){const kind=rand(),a=rand()*Math.PI*2;if(kind<.72){const b=rand()*Math.PI*2,r=2.05+.26*Math.cos(b);return[r*Math.cos(a),.26*Math.sin(b),r*Math.sin(a)]}const r=kind<.9?2.75:1.45,angle=kind<.9?(Math.floor(a/(Math.PI/10))+.67*rand())*Math.PI/10:a;return[Math.cos(angle)*r,(rand()-.5)*.025,Math.sin(angle)*r]}
-      function butterfly(){const kind=rand();if(kind<.08)return[(rand()-.5)*.13,-1.4+rand()*3.1,(rand()-.5)*.12];if(kind<.11){const q=rand(),sign=rand()<.5?-1:1;return[sign*(.1+q*.48),1.4+q*.65,.04]}
-        const t=rand()*12*Math.PI,k=Math.exp(Math.cos(t))-2*Math.cos(4*t)-Math.pow(Math.sin(t/12),5),fill=Math.pow(rand(),.38);return[Math.sin(t)*k*.58*fill,Math.cos(t)*k*.58*fill-.35,(rand()-.5)*.06]}
-      const girdle=[],table=[],edges=[],triangles=[],culet=[0,-1.75,0];for(let i=0;i<8;i++){const a=i*Math.PI/4;girdle.push([1.75*Math.cos(a),.3,1.75*Math.sin(a)]);table.push([.95*Math.cos(a),.95,.95*Math.sin(a)])}
-      for(let i=0;i<8;i++){const j=(i+1)%8;edges.push([girdle[i],girdle[j]],[table[i],table[j]],[girdle[i],table[i]],[girdle[i],culet],[girdle[i],table[j]]);triangles.push([girdle[i],girdle[j],table[j]],[girdle[i],table[j],table[i]],[girdle[i],girdle[j],culet],[table[i],table[j],[0,.95,0]])}
-      function gem(){if(rand()<.45){const [a,b]=edges[Math.floor(rand()*edges.length)],t=rand();return a.map((v,i)=>mix(v,b[i],t))}const [a,b,c]=triangles[Math.floor(rand()*triangles.length)],u=Math.sqrt(rand()),v=rand();return a.map((n,i)=>n*(1-u)+b[i]*u*(1-v)+c[i]*u*v)}
+      // Original research sculptures: data, an executable world, a plan, a verifier, and their shared loop.
+      // Weighted primitives are sampled once. Every chapter reuses the same point buffer and draw call.
+      function design(){return {parts:[],total:0}}
+      function stroke(target,a,b,radius=.014,strength=1){const length=Math.hypot(...a.map((v,i)=>v-b[i]));target.total+=Math.max(.001,length*strength);target.parts.push({kind:'line',a,b,radius,end:target.total})}
+      function node(target,center,radius=.13,strength=2){target.total+=strength;target.parts.push({kind:'node',center,radius,end:target.total})}
+      function box(target,center,size,radius=.014,strength=1){
+        const corners=Array.from({length:8},(_,i)=>center.map((v,axis)=>v+((i>>axis)&1?1:-1)*size[axis]/2));
+        for(let axis=0;axis<3;axis++)for(let i=0;i<8;i++)if(!(i&(1<<axis)))stroke(target,corners[i],corners[i|(1<<axis)],radius,strength);
+      }
+      function sample(target){
+        const value=rand()*target.total;let lo=0,hi=target.parts.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(value>target.parts[mid].end)lo=mid+1;else hi=mid}const part=target.parts[lo];
+        if(part.kind==='line'){const t=rand();return part.a.map((v,i)=>mix(v,part.b[i],t)+(rand()-.5)*part.radius*2)}
+        const z=rand()*2-1,angle=rand()*Math.PI*2,r=part.radius*Math.cbrt(rand()),ring=Math.sqrt(1-z*z);return[part.center[0]+Math.cos(angle)*ring*r,part.center[1]+Math.sin(angle)*ring*r,part.center[2]+z*r];
+      }
+      const dataDesign=design();
+      for(let page=0;page<3;page++){
+        const c=[(page-1)*.32,(1-page)*.22,(page-1)*.46];box(dataDesign,c,[3,2.5,.06],.012,.9);
+        for(let row=0;row<8;row++){const y=c[1]+.85-row*.25,length=.65+rand()*1.7;stroke(dataDesign,[c[0]-1.2,y,c[2]+.045],[c[0]-1.2+length,y,c[2]+.045],.015,.8);if(row%3===0)stroke(dataDesign,[c[0]+.97,y,c[2]+.045],[c[0]+1.19,y,c[2]+.045],.025,.8)}
+      }
+      const worldDesign=design();
+      for(const [c,s] of [[[-1.6,-1.1,.65],[1.5,.3,1.4]],[[-.35,-.85,.25],[1.2,.25,.8]],[[.65,-.75,-.3],[.95,.6,1]],[[1.6,-.15,-.9],[1.05,.35,1.05]]])box(worldDesign,c,s,.02,1.1);
+      // A repeatable start, a bridge, stepped terrain, and a goal gate form an illustrative agent task.
+      for(let i=0;i<5;i++){const x=-2.25+i*.32;stroke(worldDesign,[x,-.942,-.02],[x,-.942,1.32],.009,.35)}
+      box(worldDesign,[1.18,.62,-.9],[.09,1.5,.12],.016,1.2);box(worldDesign,[2.02,.62,-.9],[.09,1.5,.12],.016,1.2);box(worldDesign,[1.6,1.37,-.9],[.93,.09,.12],.016,1.2);
+      const planDesign=design(),planNodes=[[-2.1,0,0],[-1.05,.95,.05],[.05,.2,.15],[1.05,1.15,.05],[2.15,.6,0],[-1.05,-1.1,-.1],[.15,-1.2,.1],[1.4,-.85,-.05],[.05,1.85,-.1]];
+      const planEdges=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[2,7],[1,8],[8,3]];
+      planEdges.forEach(([a,b],i)=>stroke(planDesign,planNodes[a],planNodes[b],i<4?.018:.009,i<4?1.6:.55));planNodes.forEach((p,i)=>node(planDesign,p,i===0||i===4?.17:.12,1.7));
+      const verifyDesign=design();box(verifyDesign,[0,0,-.06],[3.3,2.8,.28],.018,1);
+      for(let i=0;i<5;i++){const x=-1.1+i*.55,y=-.9+i*.45;stroke(verifyDesign,[x,-1.15,-.12],[x,1.15,-.12],.007,.2);stroke(verifyDesign,[-1.4,y,-.12],[1.4,y,-.12],.007,.2)}
+      stroke(verifyDesign,[-1.08,.02,.2],[-.3,-.7,.2],.075,3);stroke(verifyDesign,[-.3,-.7,.2],[1.12,.95,.2],.075,3);
+      const systemDesign=design(),modules=[[-1.65,1.15,0],[1.65,1.15,0],[1.65,-1.15,0],[-1.65,-1.15,0]];
+      box(systemDesign,[0,0,.1],[.95,.95,.95],.018,1.1);
+      modules.forEach((p,i)=>{box(systemDesign,p,[.85,.74,.42],.014,1);stroke(systemDesign,p,modules[(i+1)%4],.012,.65);stroke(systemDesign,p,[0,0,.1],.009,.35)});
+      for(let row=0;row<3;row++)stroke(systemDesign,[-1.93,1.34-row*.16,.24],[-1.4,1.34-row*.16,.24],.014,.8);
+      box(systemDesign,[1.65,1.15,.23],[.38,.36,.18],.012,.9);
+      stroke(systemDesign,[1.4,-1.35,.24],[1.65,-1.07,.24],.018,.8);stroke(systemDesign,[1.65,-1.07,.24],[1.9,-1.3,.24],.018,.8);stroke(systemDesign,[1.65,-1.07,.24],[1.65,-.9,.24],.018,.8);
+      stroke(systemDesign,[-1.94,-1.14,.24],[-1.73,-1.34,.24],.03,1.2);stroke(systemDesign,[-1.73,-1.34,.24],[-1.36,-.94,.24],.03,1.2);
       function scatter(){const a=rand()*Math.PI*2,r=4+rand()*12;return[Math.cos(a)*r,Math.sin(a)*r,-7+rand()*10]}
-      function halo(){if(rand()<.34){const a=rand()*Math.PI*2,r=2.75+(rand()-.5)*.035;return[Math.cos(a)*r,Math.sin(a)*r,(rand()-.5)*.05]}return flower().map(x=>x*.95)}
-      for(const [name,make] of Object.entries({scatter,flower,ring,butterfly,gem,halo})){const data=new Float32Array(count*3);for(let i=0;i<count;i++)data.set(make(),i*3);shapeTargets[name]=data}
+      const designs={dataset:dataDesign,world:worldDesign,planning:planDesign,verification:verifyDesign,system:systemDesign};
+      const signalFlags=new Float32Array(count);
+      for(let i=0;i<count;i++)signalFlags[i]=i>=Math.floor(count*.92)?1:0;
+      for(const name of shapes){
+        const data=new Float32Array(count*3);
+        for(let i=0;i<count;i++){
+          let p;
+          if(name==='scatter')p=scatter();
+          else if(!signalFlags[i])p=sample(designs[name]);
+          else if(name==='dataset')p=[-.98,.63-Math.floor(rand()*8)*.25,.52];
+          else if(name==='world')p=[-1.6+(rand()-.5)*.19,-.72+(rand()-.5)*.19,.65+(rand()-.5)*.19];
+          else if(name==='planning')p=planNodes[0].map(v=>v+(rand()-.5)*.065);
+          else if(name==='verification')p=[(rand()-.5)*2.8,-1.15+(rand()-.5)*.025,.14+(rand()-.5)*.05];
+          else p=modules[0].map(v=>v+(rand()-.5)*.09);
+          data.set(p,i*3);
+        }
+        shapeTargets[name]=data;
+      }
       positions.set(shapeTargets.scatter);for(let i=0;i<count;i++){speeds[i]=.022+rand()*.05;randoms[i]=rand()}
-      const sculptureGeometry=new THREE.BufferGeometry(),positionAttribute=new THREE.BufferAttribute(positions,3);positionAttribute.setUsage(THREE.DynamicDrawUsage);sculptureGeometry.setAttribute('position',positionAttribute);sculptureGeometry.setAttribute('aRand',new THREE.BufferAttribute(randoms,1));
-      const sculptureUniforms={uTime:{value:0},uPR:{value:renderer.getPixelRatio()},uAspect:{value:width/height},uMouse:{value:new THREE.Vector2()},uHover:{value:0},uPulse:{value:0},uAlpha:{value:.32},uButterfly:{value:0}};
-      const sculptureMaterial=new THREE.ShaderMaterial({uniforms:sculptureUniforms,transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,vertexShader:`uniform float uTime,uPR,uAspect,uHover,uPulse,uAlpha,uButterfly;uniform vec2 uMouse;attribute float aRand;varying float vRand,vBulge,vAlpha;void main(){vec3 p=position;p+=sin(vec3(aRand*73.,aRand*47.,aRand*23.)+uTime*.7)*.025;float flap=sin(uTime*2.4)*.6;p.z+=abs(p.x)*flap*.85*uButterfly;p.x*=1.-abs(flap)*.22*uButterfly;p+=normalize(p+vec3(.0001))*uPulse*(.35+aRand)*.9;vec4 mv=modelViewMatrix*vec4(p,1.);vec4 projected=projectionMatrix*mv;vec2 ndc=projected.xy/max(.01,projected.w),d=(ndc-uMouse)*vec2(uAspect,1.);float g=exp(-dot(d,d)/.045)*uHover;mv.xy+=d*g*.55*(-mv.z)*.52;gl_Position=projectionMatrix*mv;gl_PointSize=clamp((.6+aRand*1.4)*uPR*26./max(.1,-mv.z),1.,22.);vRand=aRand;vBulge=g;vAlpha=uAlpha;}`,fragmentShader:`uniform float uTime;varying float vRand,vBulge,vAlpha;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;float soft=pow(1.-r*r,1.6),twinkle=.55+.45*(.5+.5*sin(uTime*(.8+vRand)+vRand*81.));vec3 colour=mix(vec3(1.,.38,.06),vec3(1.,.88,.7),clamp(vRand*vRand*vRand+vBulge*.25,0.,1.));gl_FragColor=vec4(colour,soft*twinkle*vAlpha*.55);}`});
+      const sculptureGeometry=new THREE.BufferGeometry(),positionAttribute=new THREE.BufferAttribute(positions,3);positionAttribute.setUsage(THREE.DynamicDrawUsage);sculptureGeometry.setAttribute('position',positionAttribute);sculptureGeometry.setAttribute('aRand',new THREE.BufferAttribute(randoms,1));sculptureGeometry.setAttribute('aSignal',new THREE.BufferAttribute(signalFlags,1));
+      const sculptureUniforms={uTime:{value:0},uPR:{value:renderer.getPixelRatio()},uAspect:{value:width/height},uMouse:{value:new THREE.Vector2()},uHover:{value:0},uPulse:{value:0},uAlpha:{value:.32},uData:{value:0},uWorld:{value:0},uPlan:{value:0},uVerify:{value:0},uSystem:{value:0},uMotion:{value:reduced.matches?0:1}};
+      const sculptureMaterial=new THREE.ShaderMaterial({uniforms:sculptureUniforms,transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,
+        vertexShader:`uniform float uTime,uPR,uAspect,uHover,uPulse,uAlpha,uData,uWorld,uPlan,uVerify,uSystem,uMotion;uniform vec2 uMouse;attribute float aRand,aSignal;varying float vRand,vBulge,vAlpha,vSignal;
+          vec3 path5(float phase,vec3 a,vec3 b,vec3 c,vec3 d,vec3 e){float q=fract(phase)*4.;if(q<1.)return mix(a,b,q);if(q<2.)return mix(b,c,q-1.);if(q<3.)return mix(c,d,q-2.);return mix(d,e,q-3.);}
+          void main(){vec3 p=position;
+            if(aSignal>.5&&uMotion>.0){
+              p.x+=fract(uTime*.18+aRand)*2.3*uData*uMotion;
+              if(uWorld>.001)p+=(path5(uTime*.085,vec3(-1.6,-.72,.65),vec3(-.65,-.52,.35),vec3(.3,-.45,0.),vec3(1.,-.18,-.45),vec3(1.6,.12,-.9))-vec3(-1.6,-.72,.65))*uWorld*uMotion;
+              if(uPlan>.001)p+=(path5(uTime*.14+aRand,vec3(-2.1,0.,0.),vec3(-1.05,.95,.05),vec3(.05,.2,.15),vec3(1.05,1.15,.05),vec3(2.15,.6,0.))-vec3(-2.1,0.,0.))*uPlan*uMotion;
+              p.y+=(.5+.5*sin(uTime*.7))*2.3*uVerify*uMotion;
+              if(uSystem>.001)p+=(path5(uTime*.075+floor(aRand*4.)*.25,vec3(-1.65,1.15,0.),vec3(1.65,1.15,0.),vec3(1.65,-1.15,0.),vec3(-1.65,-1.15,0.),vec3(-1.65,1.15,0.))-vec3(-1.65,1.15,0.))*uSystem*uMotion;
+            }
+            p+=sin(vec3(aRand*73.,aRand*47.,aRand*23.)+uTime*.7)*.012*uMotion;p+=normalize(p+vec3(.0001))*uPulse*(.35+aRand)*.9;
+            vec4 mv=modelViewMatrix*vec4(p,1.);vec4 projected=projectionMatrix*mv;vec2 ndc=projected.xy/max(.01,projected.w),d=(ndc-uMouse)*vec2(uAspect,1.);float g=exp(-dot(d,d)/.045)*uHover;mv.xy+=d*g*.55*(-mv.z)*.52;
+            gl_Position=projectionMatrix*mv;gl_PointSize=clamp((.6+aRand*1.4+aSignal*.2)*uPR*26./max(.1,-mv.z),1.,22.);vRand=aRand;vBulge=g;vAlpha=uAlpha;vSignal=aSignal;
+          }`,
+        fragmentShader:`uniform float uTime;varying float vRand,vBulge,vAlpha,vSignal;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;float soft=pow(1.-r*r,1.6),twinkle=.55+.45*(.5+.5*sin(uTime*(.8+vRand)+vRand*81.));vec3 colour=mix(vec3(1.,.38,.06),vec3(1.,.88,.7),clamp(vRand*vRand*vRand+vBulge*.25+vSignal*.2,0.,1.));gl_FragColor=vec4(colour,soft*twinkle*vAlpha*(.55+vSignal*.15));}`});
       const sculpture=new THREE.Points(sculptureGeometry,sculptureMaterial);sculpture.frustumCulled=false;sculpture.renderOrder=10;
-      const rig=new THREE.Group();rig.position.set(0,.6,-7.5);rig.add(sculpture);camera.add(rig);let spin=0,rigScale=1,rigY=.6,pulse=0,morphShape='scatter',morphing=false;
+      const rig=new THREE.Group();rig.position.set(0,.6,-7.5);rig.add(sculpture);camera.add(rig);let rigScale=1,rigY=.6,pulse=0,morphShape='scatter',morphing=false;
+      const poses={scatter:{tilt:0,yaw:0},dataset:{tilt:-.1,yaw:-.24},world:{tilt:.32,yaw:-.48},planning:{tilt:.04,yaw:.08},verification:{tilt:-.05,yaw:-.16},system:{tilt:.12,yaw:-.22}};
       function pointerHit(field){
         raycaster.setFromCamera(pointerVector.set(pointer.x,pointer.y),camera);
         if(field.side&&(raycaster.ray.direction.y<=0||field.uniforms.uVis.value<.05))return null;
@@ -280,10 +342,10 @@
         const shape=active>0?shapes[active]:'scatter',destination=shapeTargets[shape];
         if(shape!==morphShape){morphShape=shape;morphing=true}
         if(morphing){let maxError=0;for(let i=0;i<count;i++){const factor=1-Math.pow(1-speeds[i],dt*60),j=i*3;for(let axis=0;axis<3;axis++){const delta=destination[j+axis]-positions[j+axis];positions[j+axis]+=delta*factor;maxError=Math.max(maxError,Math.abs(delta))}}if(maxError<.001){positions.set(destination);morphing=false}positionAttribute.needsUpdate=true}
-        const spinning=shape==='ring'||shape==='gem';if(spinning&&!reduced.matches)spin+=dt*.45;else spin=mix(spin,Math.round(spin/(Math.PI*2))*Math.PI*2,1-Math.exp(-dt*1.5));
-        const tilt={scatter:0,flower:-.35,ring:.42,butterfly:.15,gem:.22,halo:-.35}[shape];rig.rotation.x=mix(rig.rotation.x,tilt-my*.25,1-Math.exp(-dt*3));rig.rotation.y=spin+(reduced.matches?0:Math.sin(time*.4)*.3)+mx*.45;
-        const portrait=width/height<1,outro=shape==='halo';rigScale=mix(rigScale,(portrait?clamp(width/height*1.25,.52,.9):1)*(outro?.82:1),1-Math.exp(-dt*4));rig.scale.setScalar(rigScale);rigY=mix(rigY,(portrait?.95:.6)+(outro?(portrait?.35:.2):0),1-Math.exp(-dt*4));rig.position.y=rigY;
-        pulse*=Math.pow(.04,dt);sculptureUniforms.uPulse.value=pulse;sculptureUniforms.uTime.value=time;sculptureUniforms.uAlpha.value=mix(sculptureUniforms.uAlpha.value,shape==='scatter'?.32:1,1-Math.exp(-dt*3));sculptureUniforms.uButterfly.value=mix(sculptureUniforms.uButterfly.value,shape==='butterfly'?1:0,1-Math.exp(-dt*4));
+        const pose=poses[shape];rig.rotation.x=mix(rig.rotation.x,pose.tilt-my*.15,1-Math.exp(-dt*3));rig.rotation.y=mix(rig.rotation.y,pose.yaw+(reduced.matches?0:Math.sin(time*.25)*.1)+mx*.2,1-Math.exp(-dt*3));
+        const portrait=width/height<1,outro=shape==='system';rigScale=mix(rigScale,(portrait?clamp(width/height*1.25,.52,.9):1)*(outro?.88:1),1-Math.exp(-dt*4));rig.scale.setScalar(rigScale);rigY=mix(rigY,(portrait?.95:.6)+(outro?(portrait?.3:.15):0),1-Math.exp(-dt*4));rig.position.y=rigY;
+        pulse*=Math.pow(.04,dt);sculptureUniforms.uPulse.value=pulse;sculptureUniforms.uTime.value=time;sculptureUniforms.uAlpha.value=mix(sculptureUniforms.uAlpha.value,shape==='scatter'?.32:1,1-Math.exp(-dt*3));
+        const blend=1-Math.exp(-dt*4);sculptureUniforms.uData.value=mix(sculptureUniforms.uData.value,shape==='dataset'?1:0,blend);sculptureUniforms.uWorld.value=mix(sculptureUniforms.uWorld.value,shape==='world'?1:0,blend);sculptureUniforms.uPlan.value=mix(sculptureUniforms.uPlan.value,shape==='planning'?1:0,blend);sculptureUniforms.uVerify.value=mix(sculptureUniforms.uVerify.value,shape==='verification'?1:0,blend);sculptureUniforms.uSystem.value=mix(sculptureUniforms.uSystem.value,shape==='system'?1:0,blend);sculptureUniforms.uMotion.value=reduced.matches?0:1;
         sculptureUniforms.uMouse.value.lerp(pointerVector.set(pointer.x,pointer.y),mouseFactor);sculptureUniforms.uHover.value=mix(sculptureUniforms.uHover.value,pointer.inside&&!pointer.touch&&!reduced.matches?1:0,1-Math.exp(-dt*2.5));
         renderer.render(scene,camera);
       }
