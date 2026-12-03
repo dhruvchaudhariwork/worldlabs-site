@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "release": "0.1.0",
+  "gym": {
+    "id": "relay_vault",
+    "title": "Relay Vault",
+    "env_id": "Playfield/RelayVault-v0",
+    "backend": "godot",
+    "category": "Interaction",
+    "stack": [
+      "Godot"
+    ],
+    "assignment": "Recover the authorization key, unlock a controlled passage, collect the correct cargo, and deliver it through a collidable warehouse before the battery expires.",
+    "skill": "Spatial planning, inventory dependencies, energy budgets, and ordered interaction.",
+    "verification": "Native engine runtime",
+    "destination": null
+  },
+  "description": {
+    "short": "An authorization key, a locked route, and cargo that still needs to reach the other side.",
+    "capabilities": [
+      "Navigation",
+      "Inventory dependencies",
+      "Energy budgets"
+    ],
+    "sequence": [
+      "Inspect the warehouse and resource budget",
+      "Recover the key and authorize the gate",
+      "Collect cargo and complete delivery"
+    ],
+    "gates": [
+      "Actual Godot collision sweeps block walls and the locked gate",
+      "The correct key, authorized passage, cargo and delivery position must all agree",
+      "The episode cannot succeed with an exhausted battery"
+    ],
+    "variation": "Seeded key, switch and cargo locations; difficulty-dependent obstacles and battery capacity.",
+    "negative": "A direct wall crossing is blocked, premature delivery fails, and a no-op policy reaches the decision limit.",
+    "artifacts": [
+      "Native Godot project",
+      "Starter and final PackedScene",
+      "Action trace and independent replay report"
+    ],
+    "scope": "Godot 2D collision and game-state execution.",
+    "preview": "Reference trajectory reconstructed from native telemetry"
+  },
+  "scope": "Godot 2D collision and game-state execution.",
+  "reference_policy": "Scripted oracle; this verifies mechanics, not learned-policy performance.",
+  "source_sha256": "3c5a25d7ca48bf84aa5f9443517e9cbfb7d44c1bf56aa8b672e8dedfe4edf11c",
+  "cases": [
+    {
+      "gym": "relay_vault",
+      "seed": 0,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 22,
+      "elapsed_seconds": 0.718,
+      "verified_at": "2026-12-03T05:54:19.862159+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "relay_vault",
+      "seed": 0,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 22,
+      "elapsed_seconds": 0.695,
+      "verified_at": "2026-12-03T05:54:20.558631+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "relay_vault",
+      "seed": 0,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 25,
+      "elapsed_seconds": 1.458,
+      "verified_at": "2026-12-03T05:54:22.018855+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "relay_vault",
+      "seed": 17,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 24,
+      "elapsed_seconds": 1.713,
+      "verified_at": "2026-12-03T05:54:23.733723+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "relay_vault",
+      "seed": 17,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 24,
+      "elapsed_seconds": 1.712,
+      "verified_at": "2026-12-03T05:54:25.448115+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "relay_vault",
+      "seed": 17,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 25,
+      "elapsed_seconds": 1.709,
+      "verified_at": "2026-12-03T05:54:27.158871+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "relay_vault",
+      "seed": 30,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 22,
+      "elapsed_seconds": 1.712,
+      "verified_at": "2026-12-03T05:54:28.872537+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "relay_vault",
+      "seed": 30,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 22,
+      "elapsed_seconds": 1.711,
+      "verified_at": "2026-12-03T05:54:30.585814+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "relay_vault",
+      "seed": 30,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 25,
+      "elapsed_seconds": 1.712,
+      "verified_at": "2026-12-03T05:54:32.299529+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "relay_vault",
+      "seed": 59,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 24,
+      "elapsed_seconds": 1.705,
+      "verified_at": "2026-12-03T05:54:34.006765+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "relay_vault",
+      "seed": 59,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 24,
+      "elapsed_seconds": 1.708,
+      "verified_at": "2026-12-03T05:54:35.716557+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "relay_vault",
+      "seed": 59,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 25,
+      "elapsed_seconds": 1.712,
+      "verified_at": "2026-12-03T05:54:37.430282+00:00",
+      "verification_level": "Native engine runtime"
+    }
+  ],
+  "negative_case": {
+    "gym": "relay_vault",
+    "policy": "noop",
+    "rejected": true,
+    "steps": 96,
+    "error": null
+  },
+  "canonical_episode": {
+    "seed": 17,
+    "difficulty": 1,
+    "steps": 24,
+    "success": true,
+    "independent_verified": true,
+    "checks": {
+      "runtime": {
+        "at_delivery": true,
+        "correct_cargo": true,
+        "delivery_complete": true,
+        "energy_remaining": true,
+        "gate_authorized": true,
+        "key_acquired": true,
+        "native_collision_sweep": true,
+        "native_packed_scene_reopened": true,
+        "native_scene_matches_replayed_state": true,
+        "trusted_controller_sources": true
+      }
+    },
+    "actions": [
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          5,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          5,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          2,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          5,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          7,
+          0
+        ]
+      }
+    ]
+  },
+  "preview_attribution": {
+    "caption": "Reference trajectory reconstructed from native telemetry",
+    "engine_screenshot": false
+  },
+  "verified_at": "2026-12-03T06:00:40.716642+00:00"
+}

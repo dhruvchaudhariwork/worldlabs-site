@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "release": "0.1.0",
+  "gym": {
+    "id": "occluded_inspection",
+    "title": "Occluded Inspection",
+    "env_id": "Playfield/OccludedInspection-v0",
+    "backend": "panda",
+    "category": "Interaction",
+    "stack": [
+      "Panda3D"
+    ],
+    "assignment": "Navigate a sensor carrier, aim its camera, and inspect every target through genuine frustum and collision-ray checks rather than proximity.",
+    "skill": "Active perception, viewpoint selection, occlusion, and coverage planning.",
+    "verification": "Native engine runtime",
+    "destination": null
+  },
+  "description": {
+    "short": "Find viewpoints that actually reveal the targets, rather than merely moving close to them.",
+    "capabilities": [
+      "Active perception",
+      "Occlusion reasoning",
+      "Coverage planning"
+    ],
+    "sequence": [
+      "Navigate the sensor carrier around an occluder",
+      "Aim the native camera and request an inspection",
+      "Cover every target and submit the verified scan history"
+    ],
+    "gates": [
+      "Every target must pass Panda3D lens/frustum projection",
+      "A native collision ray must hit the target itself",
+      "All recorded viewpoints and coverage must be reproduced from the saved scene"
+    ],
+    "variation": "Seeded target and obstacle geometry, constrained camera rotations and finite movement budgets.",
+    "negative": "An in-frame target behind a wall does not count; forged scan histories and altered target geometry fail replay.",
+    "artifacts": [
+      "Native camera and scene .bam",
+      "Per-view visibility and ray results",
+      "Independent coverage reconstruction"
+    ],
+    "scope": "Geometric camera coverage and collision-ray visibility; not learned image recognition.",
+    "preview": "Native camera coverage reconstructed from the episode log"
+  },
+  "scope": "Geometric camera coverage and collision-ray visibility; not learned image recognition.",
+  "reference_policy": "Scripted oracle; this verifies mechanics, not learned-policy performance.",
+  "source_sha256": "3c5a25d7ca48bf84aa5f9443517e9cbfb7d44c1bf56aa8b672e8dedfe4edf11c",
+  "cases": [
+    {
+      "gym": "occluded_inspection",
+      "seed": 0,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 32,
+      "elapsed_seconds": 0.288,
+      "verified_at": "2026-12-03T05:55:26.213587+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "occluded_inspection",
+      "seed": 0,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 34,
+      "elapsed_seconds": 0.293,
+      "verified_at": "2026-12-03T05:55:26.509318+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "occluded_inspection",
+      "seed": 0,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 34,
+      "elapsed_seconds": 0.288,
+      "verified_at": "2026-12-03T05:55:26.800125+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "occluded_inspection",
+      "seed": 17,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 32,
+      "elapsed_seconds": 0.291,
+      "verified_at": "2026-12-03T05:55:27.094376+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "occluded_inspection",
+      "seed": 17,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 34,
+      "elapsed_seconds": 0.291,
+      "verified_at": "2026-12-03T05:55:27.387767+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "occluded_inspection",
+      "seed": 17,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 34,
+      "elapsed_seconds": 0.296,
+      "verified_at": "2026-12-03T05:55:27.686703+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "occluded_inspection",
+      "seed": 30,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 32,
+      "elapsed_seconds": 0.289,
+      "verified_at": "2026-12-03T05:55:27.978720+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "occluded_inspection",
+      "seed": 30,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 34,
+      "elapsed_seconds": 0.291,
+      "verified_at": "2026-12-03T05:55:28.272142+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "occluded_inspection",
+      "seed": 30,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 34,
+      "elapsed_seconds": 0.293,
+      "verified_at": "2026-12-03T05:55:28.567886+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "occluded_inspection",
+      "seed": 59,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 32,
+      "elapsed_seconds": 0.296,
+      "verified_at": "2026-12-03T05:55:28.866779+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "occluded_inspection",
+      "seed": 59,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 34,
+      "elapsed_seconds": 0.302,
+      "verified_at": "2026-12-03T05:55:29.171887+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "occluded_inspection",
+      "seed": 59,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 34,
+      "elapsed_seconds": 0.293,
+      "verified_at": "2026-12-03T05:55:29.467271+00:00",
+      "verification_level": "Native engine runtime"
+    }
+  ],
+  "negative_case": {
+    "gym": "occluded_inspection",
+    "policy": "noop",
+    "rejected": true,
+    "steps": 220,
+    "error": null
+  },
+  "canonical_episode": {
+    "seed": 17,
+    "difficulty": 1,
+    "steps": 34,
+    "success": true,
+    "independent_verified": true,
+    "checks": {
+      "runtime": {
+        "required_artifacts_exist": true,
+        "recorded_episode_successful": true,
+        "task_identity_matches": true,
+        "native_version_matches": true,
+        "recorded_history_matches_step_count": true,
+        "fixture_policy_satisfied": true,
+        "native_scene_reopened": true,
+        "native_geometry_inventory_matches": true,
+        "native_static_geometry_matches_task": true,
+        "native_colliders_match_task": true,
+        "all_recorded_actions_replayed": true,
+        "fresh_native_replay_succeeds": true,
+        "fresh_native_hard_gates_pass": true,
+        "physics_tick_count_matches": true,
+        "recorded_final_state_matches_replay": true,
+        "native_payload_present": true,
+        "native_payload_pose_matches_replay": true,
+        "native_payload_mass_and_shape_match": true,
+        "native_payload_rotation_matches_replay": true,
+        "native_scan_coverage_recomputed": true,
+        "native_scan_rays_recomputed": true,
+        "scan_poses_match_action_replay": true,
+        "reopened_artifact_inspection_rays_match": true,
+        "reopened_artifact_targets_covered": true
+      }
+    },
+    "actions": [
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          2
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          6
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          1
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          8,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          6,
+          14
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          7,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          5,
+          14
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          7,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          5,
+          14
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          7,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          9,
+          0
+        ]
+      }
+    ]
+  },
+  "preview_attribution": {
+    "caption": "Native camera coverage reconstructed from the episode log",
+    "engine_screenshot": false
+  },
+  "verified_at": "2026-12-03T06:00:40.716642+00:00"
+}

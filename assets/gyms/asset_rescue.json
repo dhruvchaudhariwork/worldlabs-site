@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "release": "0.1.0",
+  "gym": {
+    "id": "asset_rescue",
+    "title": "Asset Rescue",
+    "env_id": "Playfield/AssetRescue-v0",
+    "backend": "blender",
+    "category": "Authoring",
+    "stack": [
+      "Blender"
+    ],
+    "assignment": "Diagnose a seeded set of component faults and repair dimensions, transforms, pivots, topology, alignment, and collision semantics before exporting.",
+    "skill": "Asset diagnosis, geometry constraints, exact transformations, and export discipline.",
+    "verification": "Native asset reopen and export",
+    "destination": null
+  },
+  "description": {
+    "short": "Diagnose a damaged workstation asset, repair the right components, and prove the export survives reopening.",
+    "capabilities": [
+      "Asset diagnosis",
+      "Mesh constraints",
+      "Export discipline"
+    ],
+    "sequence": [
+      "Inspect seeded component defects",
+      "Repair dimensions, origins, transforms, topology and semantics",
+      "Export and pass a fresh Blender/GLB roundtrip"
+    ],
+    "gates": [
+      "Actual evaluated geometry must match the protected task specification",
+      "Every component must satisfy transform, pivot, topology and collision-role constraints",
+      "The .blend, manifest and reimported GLB must agree"
+    ],
+    "variation": "Seeded subsets of component/property defects with a finite repair budget; no repair-all operation.",
+    "negative": "Repairing another component does not fix the target; perturbations, dishonest manifests and mismatched .blend or GLB files are rejected.",
+    "artifacts": [
+      "Actual .blend source",
+      "Actual GLB and measured primitive manifest",
+      "Fresh-process native asset verifier"
+    ],
+    "scope": "Headless Blender authoring, native geometry inspection and actual GLB reimport.",
+    "preview": "Native Blender render of reference artifact"
+  },
+  "scope": "Headless Blender authoring, native geometry inspection and actual GLB reimport.",
+  "reference_policy": "Scripted oracle; this verifies mechanics, not learned-policy performance.",
+  "source_sha256": "3c5a25d7ca48bf84aa5f9443517e9cbfb7d44c1bf56aa8b672e8dedfe4edf11c",
+  "cases": [
+    {
+      "gym": "asset_rescue",
+      "seed": 0,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 6,
+      "elapsed_seconds": 5.348,
+      "verified_at": "2026-12-03T05:55:35.159267+00:00",
+      "verification_level": "Native asset reopen and export"
+    },
+    {
+      "gym": "asset_rescue",
+      "seed": 0,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 9,
+      "elapsed_seconds": 5.347,
+      "verified_at": "2026-12-03T05:55:40.509268+00:00",
+      "verification_level": "Native asset reopen and export"
+    },
+    {
+      "gym": "asset_rescue",
+      "seed": 0,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 15,
+      "elapsed_seconds": 5.42,
+      "verified_at": "2026-12-03T05:55:45.932713+00:00",
+      "verification_level": "Native asset reopen and export"
+    },
+    {
+      "gym": "asset_rescue",
+      "seed": 17,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 8,
+      "elapsed_seconds": 5.374,
+      "verified_at": "2026-12-03T05:55:51.311423+00:00",
+      "verification_level": "Native asset reopen and export"
+    },
+    {
+      "gym": "asset_rescue",
+      "seed": 17,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 12,
+      "elapsed_seconds": 5.395,
+      "verified_at": "2026-12-03T05:55:56.709274+00:00",
+      "verification_level": "Native asset reopen and export"
+    },
+    {
+      "gym": "asset_rescue",
+      "seed": 17,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 13,
+      "elapsed_seconds": 5.366,
+      "verified_at": "2026-12-03T05:56:02.079550+00:00",
+      "verification_level": "Native asset reopen and export"
+    },
+    {
+      "gym": "asset_rescue",
+      "seed": 30,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 8,
+      "elapsed_seconds": 5.355,
+      "verified_at": "2026-12-03T05:56:07.439276+00:00",
+      "verification_level": "Native asset reopen and export"
+    },
+    {
+      "gym": "asset_rescue",
+      "seed": 30,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 11,
+      "elapsed_seconds": 5.389,
+      "verified_at": "2026-12-03T05:56:12.831766+00:00",
+      "verification_level": "Native asset reopen and export"
+    },
+    {
+      "gym": "asset_rescue",
+      "seed": 30,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 14,
+      "elapsed_seconds": 5.537,
+      "verified_at": "2026-12-03T05:56:18.372955+00:00",
+      "verification_level": "Native asset reopen and export"
+    },
+    {
+      "gym": "asset_rescue",
+      "seed": 59,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 8,
+      "elapsed_seconds": 5.647,
+      "verified_at": "2026-12-03T05:56:24.024048+00:00",
+      "verification_level": "Native asset reopen and export"
+    },
+    {
+      "gym": "asset_rescue",
+      "seed": 59,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 13,
+      "elapsed_seconds": 5.648,
+      "verified_at": "2026-12-03T05:56:29.676016+00:00",
+      "verification_level": "Native asset reopen and export"
+    },
+    {
+      "gym": "asset_rescue",
+      "seed": 59,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 15,
+      "elapsed_seconds": 5.676,
+      "verified_at": "2026-12-03T05:56:35.355446+00:00",
+      "verification_level": "Native asset reopen and export"
+    }
+  ],
+  "negative_case": {
+    "gym": "asset_rescue",
+    "policy": "noop",
+    "rejected": true,
+    "steps": 33,
+    "error": null
+  },
+  "canonical_episode": {
+    "seed": 17,
+    "difficulty": 1,
+    "steps": 12,
+    "success": true,
+    "independent_verified": true,
+    "checks": {
+      "authoring": {
+        "blend_file": true,
+        "glb_file": true,
+        "manifest_file": true,
+        "manifest_schema": true,
+        "blend:object_set": true,
+        "blend:WorkbenchTop:dimensions_xy": true,
+        "blend:WorkbenchTop:dimension_z": true,
+        "blend:WorkbenchTop:applied_transform": true,
+        "blend:WorkbenchTop:pivot": true,
+        "blend:WorkbenchTop:collision_role": true,
+        "blend:WorkbenchTop:topology": true,
+        "blend:WorkbenchTop:alignment": true,
+        "blend:WorkbenchLegFL:dimensions_xy": true,
+        "blend:WorkbenchLegFL:dimension_z": true,
+        "blend:WorkbenchLegFL:applied_transform": true,
+        "blend:WorkbenchLegFL:pivot": true,
+        "blend:WorkbenchLegFL:collision_role": true,
+        "blend:WorkbenchLegFL:topology": true,
+        "blend:WorkbenchLegFL:alignment": true,
+        "blend:WorkbenchLegFR:dimensions_xy": true,
+        "blend:WorkbenchLegFR:dimension_z": true,
+        "blend:WorkbenchLegFR:applied_transform": true,
+        "blend:WorkbenchLegFR:pivot": true,
+        "blend:WorkbenchLegFR:collision_role": true,
+        "blend:WorkbenchLegFR:topology": true,
+        "blend:WorkbenchLegFR:alignment": true,
+        "blend:WorkbenchLegBL:dimensions_xy": true,
+        "blend:WorkbenchLegBL:dimension_z": true,
+        "blend:WorkbenchLegBL:applied_transform": true,
+        "blend:WorkbenchLegBL:pivot": true,
+        "blend:WorkbenchLegBL:collision_role": true,
+        "blend:WorkbenchLegBL:topology": true,
+        "blend:WorkbenchLegBL:alignment": true,
+        "blend:WorkbenchLegBR:dimensions_xy": true,
+        "blend:WorkbenchLegBR:dimension_z": true,
+        "blend:WorkbenchLegBR:applied_transform": true,
+        "blend:WorkbenchLegBR:pivot": true,
+        "blend:WorkbenchLegBR:collision_role": true,
+        "blend:WorkbenchLegBR:topology": true,
+        "blend:WorkbenchLegBR:alignment": true,
+        "blend:WorkbenchShelf:dimensions_xy": true,
+        "blend:WorkbenchShelf:dimension_z": true,
+        "blend:WorkbenchShelf:applied_transform": true,
+        "blend:WorkbenchShelf:pivot": true,
+        "blend:WorkbenchShelf:collision_role": true,
+        "blend:WorkbenchShelf:topology": true,
+        "blend:WorkbenchShelf:alignment": true,
+        "manifest_object_set": true,
+        "manifest:WorkbenchTop": true,
+        "manifest:WorkbenchLegFL": true,
+        "manifest:WorkbenchLegFR": true,
+        "manifest:WorkbenchLegBL": true,
+        "manifest:WorkbenchLegBR": true,
+        "manifest:WorkbenchShelf": true,
+        "manifest_bounds": true,
+        "metadata_contract": true,
+        "glb_object_set": true,
+        "glb:WorkbenchTop": true,
+        "glb:WorkbenchLegFL": true,
+        "glb:WorkbenchLegFR": true,
+        "glb:WorkbenchLegBL": true,
+        "glb:WorkbenchLegBR": true,
+        "glb:WorkbenchShelf": true
+      }
+    },
+    "actions": [
+      {
+        "stage": "authoring",
+        "action": [
+          0,
+          0
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          7,
+          0
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          7,
+          3
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          1,
+          2
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          2,
+          0
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          7,
+          0
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          2,
+          3
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          7,
+          3
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          6,
+          3
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          6,
+          4
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          8,
+          0
+        ]
+      }
+    ]
+  },
+  "preview_attribution": {
+    "schema_version": 1,
+    "caption": "Native Blender render of reference artifact",
+    "not_an_engine_screenshot": true,
+    "gym": "asset_rescue",
+    "seed": 17,
+    "native_version": "5.2.1 LTS",
+    "source_artifact_sha256": {
+      "asset.blend": "87a0b4fc2c45950958b7082dadacee03bb1acc2f385fd24735eb33e749625a37",
+      "asset.glb": "17a84c4d5c27e9985ac7a7f19f5a0ffc6475e70d0920f0e213e7da43064d2c2e",
+      "primitive_manifest.json": "4cd06ea3774a0cebe07a637a022c0b5990393ed61ef150231b64008796d9cec2"
+    },
+    "image_sha256": "e92b940bb4ad19a07615bfb80e0e4e93d2d8bb0ef36bf5a5572b48f62e659c61",
+    "resolution": [
+      1000,
+      750
+    ],
+    "projected_asset_bounds": {
+      "min": [
+        0.13024592399597168,
+        0.10317450761795044
+      ],
+      "max": [
+        0.8697542548179626,
+        0.8968252539634705
+      ]
+    },
+    "render": {
+      "engine": "Cycles CPU",
+      "threads": 2,
+      "samples": 12,
+      "projection": "orthographic",
+      "scene_adjustments": [
+        "studio backdrop plane",
+        "studio lights",
+        "fitted orthographic camera"
+      ],
+      "asset_geometry_modified": false,
+      "asset_materials_modified": false
+    },
+    "measured_object_count": 6,
+    "published_image_sha256": "bad13862aa04f9fa98bce75ab9fc4cded217aa09d5072ece1b8aab372de5b11b"
+  },
+  "verified_at": "2026-12-03T06:00:40.716642+00:00"
+}

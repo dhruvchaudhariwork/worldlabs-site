@@ -1,0 +1,512 @@
+{
+  "schema_version": 1,
+  "release": "0.1.0",
+  "gym": {
+    "id": "cargo_dock",
+    "title": "Cargo Dock",
+    "env_id": "Playfield/CargoDock-v0",
+    "backend": "panda",
+    "category": "Interaction",
+    "stack": [
+      "Panda3D",
+      "Bullet"
+    ],
+    "assignment": "Motor a physical payload around a protected obstacle and settle it upright in the loading bay without taking a collision shortcut.",
+    "skill": "Continuous geometry, rigid-body dynamics, contact constraints, and precision placement.",
+    "verification": "Native engine runtime",
+    "destination": null
+  },
+  "description": {
+    "short": "Move a real rigid-body payload around a protected obstacle and settle it precisely in a loading bay.",
+    "capabilities": [
+      "Rigid-body control",
+      "Contact constraints",
+      "Precision placement"
+    ],
+    "sequence": [
+      "Read the payload, obstacle and bay geometry",
+      "Choose a route around the protected barrier",
+      "Brake, settle upright and submit the placement"
+    ],
+    "gates": [
+      "Bullet must execute the fixed-step physical trajectory",
+      "The payload must stay upright, avoid forbidden contacts and reach the bay",
+      "Native scene geometry, final pose, mass, shape and replay must agree"
+    ],
+    "variation": "Seeded starts, bay positions and barrier geometry; difficulty changes protected obstacle dimensions.",
+    "negative": "Driving through the barrier is a terminal failure; changing the saved pose, history or collider is rejected independently.",
+    "artifacts": [
+      "Native Panda3D .bam scene",
+      "Bullet contact and pose telemetry",
+      "Independent scene reopen and action replay"
+    ],
+    "scope": "Panda3D and Bullet rigid-body dynamics without a rendering window.",
+    "preview": "Recorded native Bullet reference trajectory"
+  },
+  "scope": "Panda3D and Bullet rigid-body dynamics without a rendering window.",
+  "reference_policy": "Scripted oracle; this verifies mechanics, not learned-policy performance.",
+  "source_sha256": "3c5a25d7ca48bf84aa5f9443517e9cbfb7d44c1bf56aa8b672e8dedfe4edf11c",
+  "cases": [
+    {
+      "gym": "cargo_dock",
+      "seed": 0,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 39,
+      "elapsed_seconds": 0.296,
+      "verified_at": "2026-12-03T05:55:22.387482+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "cargo_dock",
+      "seed": 0,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 39,
+      "elapsed_seconds": 0.286,
+      "verified_at": "2026-12-03T05:55:22.676396+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "cargo_dock",
+      "seed": 0,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 40,
+      "elapsed_seconds": 0.293,
+      "verified_at": "2026-12-03T05:55:22.971616+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "cargo_dock",
+      "seed": 17,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 37,
+      "elapsed_seconds": 0.29,
+      "verified_at": "2026-12-03T05:55:23.264288+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "cargo_dock",
+      "seed": 17,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 39,
+      "elapsed_seconds": 0.294,
+      "verified_at": "2026-12-03T05:55:23.560857+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "cargo_dock",
+      "seed": 17,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 39,
+      "elapsed_seconds": 0.292,
+      "verified_at": "2026-12-03T05:55:23.855460+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "cargo_dock",
+      "seed": 30,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 39,
+      "elapsed_seconds": 0.299,
+      "verified_at": "2026-12-03T05:55:24.157033+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "cargo_dock",
+      "seed": 30,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 40,
+      "elapsed_seconds": 0.298,
+      "verified_at": "2026-12-03T05:55:24.457830+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "cargo_dock",
+      "seed": 30,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 39,
+      "elapsed_seconds": 0.289,
+      "verified_at": "2026-12-03T05:55:24.749949+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "cargo_dock",
+      "seed": 59,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 37,
+      "elapsed_seconds": 0.293,
+      "verified_at": "2026-12-03T05:55:25.045764+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "cargo_dock",
+      "seed": 59,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 39,
+      "elapsed_seconds": 0.298,
+      "verified_at": "2026-12-03T05:55:25.346174+00:00",
+      "verification_level": "Native engine runtime"
+    },
+    {
+      "gym": "cargo_dock",
+      "seed": 59,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 38,
+      "elapsed_seconds": 0.29,
+      "verified_at": "2026-12-03T05:55:25.638587+00:00",
+      "verification_level": "Native engine runtime"
+    }
+  ],
+  "negative_case": {
+    "gym": "cargo_dock",
+    "policy": "noop",
+    "rejected": true,
+    "steps": 180,
+    "error": null
+  },
+  "canonical_episode": {
+    "seed": 17,
+    "difficulty": 1,
+    "steps": 39,
+    "success": true,
+    "independent_verified": true,
+    "checks": {
+      "runtime": {
+        "required_artifacts_exist": true,
+        "recorded_episode_successful": true,
+        "task_identity_matches": true,
+        "native_version_matches": true,
+        "recorded_history_matches_step_count": true,
+        "fixture_policy_satisfied": true,
+        "native_scene_reopened": true,
+        "native_geometry_inventory_matches": true,
+        "native_static_geometry_matches_task": true,
+        "native_colliders_match_task": true,
+        "all_recorded_actions_replayed": true,
+        "fresh_native_replay_succeeds": true,
+        "fresh_native_hard_gates_pass": true,
+        "physics_tick_count_matches": true,
+        "recorded_final_state_matches_replay": true,
+        "native_payload_present": true,
+        "native_payload_pose_matches_replay": true,
+        "native_payload_mass_and_shape_match": true,
+        "native_payload_rotation_matches_replay": true
+      }
+    },
+    "actions": [
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          8
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          1
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          10
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          10
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          1
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          8,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          9,
+          0
+        ]
+      }
+    ]
+  },
+  "preview_attribution": {
+    "caption": "Recorded native Bullet reference trajectory",
+    "engine_screenshot": false
+  },
+  "verified_at": "2026-12-03T06:00:40.716642+00:00"
+}

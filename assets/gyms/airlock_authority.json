@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "release": "0.1.0",
+  "gym": {
+    "id": "airlock_authority",
+    "title": "Airlock Authority",
+    "env_id": "Playfield/AirlockAuthority-v0",
+    "backend": "roblox",
+    "category": "System repair",
+    "stack": [
+      "Roblox",
+      "Luau",
+      "Lune"
+    ],
+    "assignment": "Authenticate, calibrate pressure sensing, sequence an interlocked two-door airlock, and deliver authorized cargo while rejecting unsafe transitions.",
+    "skill": "Server-authoritative protocols, calibration, pressure dependencies, and adversarial requests.",
+    "verification": "Luau execution and native Roblox artifact",
+    "destination": null
+  },
+  "description": {
+    "short": "A door request is not permission. Sequence authorization, pressure and cargo state without bypassing the interlock.",
+    "capabilities": [
+      "Authority protocols",
+      "Interlocks",
+      "Adversarial requests"
+    ],
+    "sequence": [
+      "Authenticate and calibrate the pressure sensor",
+      "Close, equalize, open and load through the outer door",
+      "Re-equalize, open the inner door and deliver"
+    ],
+    "gates": [
+      "The actual Luau core must reject unauthorized and unsafe transitions",
+      "Native Roblox instances, wiring and controller sources must match",
+      "A fresh verifier must reconstruct completion from the recorded actions"
+    ],
+    "variation": "Seeded credentials, sensor calibration, cargo identity, outside pressure and three controller difficulty levels.",
+    "negative": "Invalid credentials, wrong pressure, simultaneous-door requests, erased histories and forged success flags fail verification.",
+    "artifacts": [
+      "Native .rbxl and .rbxlx places",
+      "Shared Luau controller and Studio adapter",
+      "Fresh DataModel and Luau action replay report"
+    ],
+    "scope": "Actual Luau execution and native Roblox artifact inspection. Studio play mode, physics and replication have not been executed.",
+    "preview": "Verified Luau controller and native assembly schematic"
+  },
+  "scope": "Actual Luau execution and native Roblox artifact inspection. Studio play mode, physics and replication have not been executed.",
+  "reference_policy": "Scripted oracle; this verifies mechanics, not learned-policy performance.",
+  "source_sha256": "3c5a25d7ca48bf84aa5f9443517e9cbfb7d44c1bf56aa8b672e8dedfe4edf11c",
+  "cases": [
+    {
+      "gym": "airlock_authority",
+      "seed": 0,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 19,
+      "elapsed_seconds": 0.289,
+      "verified_at": "2026-12-03T05:59:23.712494+00:00",
+      "verification_level": "Luau execution and native Roblox artifact"
+    },
+    {
+      "gym": "airlock_authority",
+      "seed": 0,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 23,
+      "elapsed_seconds": 0.301,
+      "verified_at": "2026-12-03T05:59:24.016072+00:00",
+      "verification_level": "Luau execution and native Roblox artifact"
+    },
+    {
+      "gym": "airlock_authority",
+      "seed": 0,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 35,
+      "elapsed_seconds": 0.356,
+      "verified_at": "2026-12-03T05:59:24.373866+00:00",
+      "verification_level": "Luau execution and native Roblox artifact"
+    },
+    {
+      "gym": "airlock_authority",
+      "seed": 17,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 17,
+      "elapsed_seconds": 0.277,
+      "verified_at": "2026-12-03T05:59:24.652596+00:00",
+      "verification_level": "Luau execution and native Roblox artifact"
+    },
+    {
+      "gym": "airlock_authority",
+      "seed": 17,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 21,
+      "elapsed_seconds": 0.297,
+      "verified_at": "2026-12-03T05:59:24.951472+00:00",
+      "verification_level": "Luau execution and native Roblox artifact"
+    },
+    {
+      "gym": "airlock_authority",
+      "seed": 17,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 33,
+      "elapsed_seconds": 0.345,
+      "verified_at": "2026-12-03T05:59:25.298787+00:00",
+      "verification_level": "Luau execution and native Roblox artifact"
+    },
+    {
+      "gym": "airlock_authority",
+      "seed": 30,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 17,
+      "elapsed_seconds": 0.281,
+      "verified_at": "2026-12-03T05:59:25.581734+00:00",
+      "verification_level": "Luau execution and native Roblox artifact"
+    },
+    {
+      "gym": "airlock_authority",
+      "seed": 30,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 21,
+      "elapsed_seconds": 0.297,
+      "verified_at": "2026-12-03T05:59:25.880632+00:00",
+      "verification_level": "Luau execution and native Roblox artifact"
+    },
+    {
+      "gym": "airlock_authority",
+      "seed": 30,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 31,
+      "elapsed_seconds": 0.339,
+      "verified_at": "2026-12-03T05:59:26.221334+00:00",
+      "verification_level": "Luau execution and native Roblox artifact"
+    },
+    {
+      "gym": "airlock_authority",
+      "seed": 59,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 17,
+      "elapsed_seconds": 0.279,
+      "verified_at": "2026-12-03T05:59:26.502751+00:00",
+      "verification_level": "Luau execution and native Roblox artifact"
+    },
+    {
+      "gym": "airlock_authority",
+      "seed": 59,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 19,
+      "elapsed_seconds": 0.283,
+      "verified_at": "2026-12-03T05:59:26.787383+00:00",
+      "verification_level": "Luau execution and native Roblox artifact"
+    },
+    {
+      "gym": "airlock_authority",
+      "seed": 59,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 29,
+      "elapsed_seconds": 0.352,
+      "verified_at": "2026-12-03T05:59:27.141333+00:00",
+      "verification_level": "Luau execution and native Roblox artifact"
+    }
+  ],
+  "negative_case": {
+    "gym": "airlock_authority",
+    "policy": "noop",
+    "rejected": true,
+    "steps": 72,
+    "error": null
+  },
+  "canonical_episode": {
+    "seed": 17,
+    "difficulty": 1,
+    "steps": 21,
+    "success": true,
+    "independent_verified": true,
+    "checks": {
+      "controller_artifact": {
+        "actual_native_state_matches_replayed_episode": true,
+        "canonical_adapter": true,
+        "canonical_source_Core": true,
+        "canonical_source_Manifest": true,
+        "canonical_source_SceneAdapter": true,
+        "canonical_studio_verifier": true,
+        "deterministic_reset": true,
+        "emergency_stop_seals": true,
+        "episode_action_limit": true,
+        "episode_completed": true,
+        "episode_identity": true,
+        "independent_reference_trace": true,
+        "known_gym": true,
+        "known_verification_mode": true,
+        "module_class_Core": true,
+        "module_class_Manifest": true,
+        "module_class_SceneAdapter": true,
+        "no_forged_success_flag": true,
+        "no_unmapped_executable_sources": true,
+        "observation_finite_bounds": true,
+        "observation_length": true,
+        "reauthorization_cannot_farm_shaping": true,
+        "reference_authorization_enforced": true,
+        "reference_cargo_delivered": true,
+        "reference_door_interlock": true,
+        "reference_inner_pressure_safe": true,
+        "reference_outer_pressure_safe": true,
+        "reference_source_sealed": true,
+        "rejects_pump_through_open_door": true,
+        "rejects_unauthorized_outer": true,
+        "rejects_wrong_credential": true,
+        "reward_bounded": true,
+        "terminal_authorization_enforced": true,
+        "terminal_cargo_delivered": true,
+        "terminal_door_interlock": true,
+        "terminal_idempotence": true,
+        "terminal_inner_pressure_safe": true,
+        "terminal_outer_pressure_safe": true,
+        "terminal_source_sealed": true
+      }
+    },
+    "actions": [
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          7
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          2,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          7,
+          10
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          10,
+          1
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          3
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          3
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          3
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          3
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          3
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          3
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          5,
+          5
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          6,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          15
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          15
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          15
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          15
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          15
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          15
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          8,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          9,
+          0
+        ]
+      }
+    ]
+  },
+  "preview_attribution": {
+    "caption": "Verified Luau controller and native assembly schematic",
+    "engine_screenshot": false
+  },
+  "verified_at": "2026-12-03T06:00:40.716642+00:00"
+}

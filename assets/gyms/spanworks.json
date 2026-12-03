@@ -1,0 +1,542 @@
+{
+  "schema_version": 1,
+  "release": "0.1.0",
+  "gym": {
+    "id": "spanworks",
+    "title": "SpanWorks",
+    "env_id": "Playfield/SpanWorks-v0",
+    "backend": "pipeline",
+    "category": "Cross-tool",
+    "stack": [
+      "Blender",
+      "Godot"
+    ],
+    "assignment": "Repair a modular bridge in Blender, export its actual GLB, import it into Godot, derive native colliders from the meshes, and walk an agent across it.",
+    "skill": "Cross-tool identity, unit/axis transfer, collision generation, and runtime traversal.",
+    "verification": "Cross-tool native runtime",
+    "destination": "godot"
+  },
+  "description": {
+    "short": "A bridge is only finished when the exported asset supports a character in the destination engine.",
+    "capabilities": [
+      "Cross-tool transfer",
+      "Collision generation",
+      "Runtime traversal"
+    ],
+    "sequence": [
+      "Repair the modular bridge in Blender",
+      "Export the actual GLB and import it into Godot",
+      "Generate mesh-derived colliders and traverse the span"
+    ],
+    "gates": [
+      "Fresh Blender reopening must verify the authoring artifact",
+      "All five imported meshes must preserve identity, bounds and unit/axis transfer",
+      "Native floor probes and actual character contacts must prove the bridge supports traversal"
+    ],
+    "variation": "Seeded span lengths, deck widths/heights and component faults across three difficulty levels.",
+    "negative": "Missing assets, shifted geometry and broken support are rejected; destination checks cannot silently replace the bridge with an invisible collision floor.",
+    "artifacts": [
+      "Source .blend and exported GLB",
+      "Native Godot project and imported mesh colliders",
+      "Both authoring and destination runtime reports"
+    ],
+    "scope": "Actual GLB transfer followed by native Godot physics traversal.",
+    "preview": "Native Blender render of reference artifact"
+  },
+  "scope": "Actual GLB transfer followed by native Godot physics traversal.",
+  "reference_policy": "Scripted oracle; this verifies mechanics, not learned-policy performance.",
+  "source_sha256": "3c5a25d7ca48bf84aa5f9443517e9cbfb7d44c1bf56aa8b672e8dedfe4edf11c",
+  "cases": [
+    {
+      "gym": "spanworks",
+      "seed": 0,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 25,
+      "elapsed_seconds": 7.611,
+      "verified_at": "2026-12-03T05:56:44.713481+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "spanworks",
+      "seed": 0,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 28,
+      "elapsed_seconds": 7.722,
+      "verified_at": "2026-12-03T05:56:52.438161+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "spanworks",
+      "seed": 0,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 33,
+      "elapsed_seconds": 7.667,
+      "verified_at": "2026-12-03T05:57:00.109056+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "spanworks",
+      "seed": 17,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 24,
+      "elapsed_seconds": 7.568,
+      "verified_at": "2026-12-03T05:57:07.681075+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "spanworks",
+      "seed": 17,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 31,
+      "elapsed_seconds": 7.624,
+      "verified_at": "2026-12-03T05:57:15.308315+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "spanworks",
+      "seed": 17,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 31,
+      "elapsed_seconds": 7.644,
+      "verified_at": "2026-12-03T05:57:22.956031+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "spanworks",
+      "seed": 30,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 27,
+      "elapsed_seconds": 7.604,
+      "verified_at": "2026-12-03T05:57:30.563836+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "spanworks",
+      "seed": 30,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 32,
+      "elapsed_seconds": 7.581,
+      "verified_at": "2026-12-03T05:57:38.147404+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "spanworks",
+      "seed": 30,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 37,
+      "elapsed_seconds": 7.627,
+      "verified_at": "2026-12-03T05:57:45.777710+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "spanworks",
+      "seed": 59,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 30,
+      "elapsed_seconds": 7.596,
+      "verified_at": "2026-12-03T05:57:53.378350+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "spanworks",
+      "seed": 59,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 31,
+      "elapsed_seconds": 7.639,
+      "verified_at": "2026-12-03T05:58:01.021010+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "spanworks",
+      "seed": 59,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 37,
+      "elapsed_seconds": 7.572,
+      "verified_at": "2026-12-03T05:58:08.596725+00:00",
+      "verification_level": "Cross-tool native runtime"
+    }
+  ],
+  "negative_case": {
+    "gym": "spanworks",
+    "policy": "noop",
+    "rejected": true,
+    "steps": 33,
+    "error": null
+  },
+  "canonical_episode": {
+    "seed": 17,
+    "difficulty": 1,
+    "steps": 31,
+    "success": true,
+    "independent_verified": true,
+    "checks": {
+      "authoring": {
+        "blend_file": true,
+        "glb_file": true,
+        "manifest_file": true,
+        "manifest_schema": true,
+        "blend:object_set": true,
+        "blend:BridgeDeck:dimensions_xy": true,
+        "blend:BridgeDeck:dimension_z": true,
+        "blend:BridgeDeck:applied_transform": true,
+        "blend:BridgeDeck:pivot": true,
+        "blend:BridgeDeck:collision_role": true,
+        "blend:BridgeDeck:topology": true,
+        "blend:BridgeDeck:alignment": true,
+        "blend:RailNorth:dimensions_xy": true,
+        "blend:RailNorth:dimension_z": true,
+        "blend:RailNorth:applied_transform": true,
+        "blend:RailNorth:pivot": true,
+        "blend:RailNorth:collision_role": true,
+        "blend:RailNorth:topology": true,
+        "blend:RailNorth:alignment": true,
+        "blend:RailSouth:dimensions_xy": true,
+        "blend:RailSouth:dimension_z": true,
+        "blend:RailSouth:applied_transform": true,
+        "blend:RailSouth:pivot": true,
+        "blend:RailSouth:collision_role": true,
+        "blend:RailSouth:topology": true,
+        "blend:RailSouth:alignment": true,
+        "blend:BankLeft:dimensions_xy": true,
+        "blend:BankLeft:dimension_z": true,
+        "blend:BankLeft:applied_transform": true,
+        "blend:BankLeft:pivot": true,
+        "blend:BankLeft:collision_role": true,
+        "blend:BankLeft:topology": true,
+        "blend:BankLeft:alignment": true,
+        "blend:BankRight:dimensions_xy": true,
+        "blend:BankRight:dimension_z": true,
+        "blend:BankRight:applied_transform": true,
+        "blend:BankRight:pivot": true,
+        "blend:BankRight:collision_role": true,
+        "blend:BankRight:topology": true,
+        "blend:BankRight:alignment": true,
+        "manifest_object_set": true,
+        "manifest:BridgeDeck": true,
+        "manifest:RailNorth": true,
+        "manifest:RailSouth": true,
+        "manifest:BankLeft": true,
+        "manifest:BankRight": true,
+        "manifest_bounds": true,
+        "metadata_contract": true,
+        "glb_object_set": true,
+        "glb:BridgeDeck": true,
+        "glb:RailNorth": true,
+        "glb:RailSouth": true,
+        "glb:BankLeft": true,
+        "glb:BankRight": true
+      },
+      "runtime": {
+        "actual_bridge_contacts": true,
+        "actual_glb_imported": true,
+        "native_bounds_match": true,
+        "native_floor_continuity": true,
+        "native_goal_reached": true,
+        "native_mesh_colliders": true,
+        "required_mesh_identity": true,
+        "native_packed_scene_reopened": true,
+        "native_scene_matches_replayed_state": true,
+        "trusted_controller_sources": true
+      }
+    },
+    "actions": [
+      {
+        "stage": "authoring",
+        "action": [
+          0,
+          0
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          7,
+          0
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          7,
+          1
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          7,
+          2
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          2,
+          0
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          7,
+          0
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          2,
+          1
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          7,
+          1
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          6,
+          3
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          4,
+          4
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          5,
+          2
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          5,
+          4
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          8,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          8,
+          0
+        ]
+      }
+    ]
+  },
+  "preview_attribution": {
+    "schema_version": 1,
+    "caption": "Native Blender render of reference artifact",
+    "not_an_engine_screenshot": true,
+    "gym": "spanworks",
+    "seed": 17,
+    "native_version": "5.2.1 LTS",
+    "source_artifact_sha256": {
+      "asset.blend": "9d024f7d9b67d4619ad842b021d7259e04cd3eb4380eef5124af9bc92ce8dcde",
+      "asset.glb": "b413e32390f92516b00a5a5f67b769736502dd2e6c92d3788d9ec902063f6cf6",
+      "primitive_manifest.json": "d9587b0895dfadcb9873a579439d1b6c91ecd50174040960fb5a661fd20a176d"
+    },
+    "image_sha256": "915904cdfddd8a424d5b7f34b00d9f55099c7cd156ea2062e0584d6a3924147e",
+    "resolution": [
+      1000,
+      750
+    ],
+    "projected_asset_bounds": {
+      "min": [
+        0.10317456722259521,
+        0.17199097573757172
+      ],
+      "max": [
+        0.89682537317276,
+        0.8280088305473328
+      ]
+    },
+    "render": {
+      "engine": "Cycles CPU",
+      "threads": 2,
+      "samples": 12,
+      "projection": "orthographic",
+      "scene_adjustments": [
+        "studio backdrop plane",
+        "studio lights",
+        "fitted orthographic camera"
+      ],
+      "asset_geometry_modified": false,
+      "asset_materials_modified": false
+    },
+    "measured_object_count": 5,
+    "published_image_sha256": "8823904fb570b42bd3966ff6dddbfe6b9e434199f64b16af10fd37926dba26d6"
+  },
+  "verified_at": "2026-12-03T06:00:40.716642+00:00"
+}

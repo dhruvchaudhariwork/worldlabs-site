@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "release": "0.1.0",
+  "gyms": [
+    {
+      "id": "spanworks",
+      "title": "SpanWorks",
+      "stack": [
+        "Blender",
+        "Godot"
+      ],
+      "category": "Cross-tool",
+      "scope": "Actual GLB transfer followed by native Godot physics traversal.",
+      "capabilities": [
+        "Cross-tool transfer",
+        "Collision generation",
+        "Runtime traversal"
+      ],
+      "preview": "spanworks.webp",
+      "reference_cases": 12,
+      "evidence": "spanworks.json"
+    },
+    {
+      "id": "workcell_clearance",
+      "title": "Workcell Clearance",
+      "stack": [
+        "Blender",
+        "Panda3D",
+        "Bullet"
+      ],
+      "category": "Cross-tool",
+      "scope": "Exact cuboid-primitive transfer and native Bullet clearance checks; not a generic arbitrary-mesh importer.",
+      "capabilities": [
+        "Spatial repair",
+        "Geometry provenance",
+        "Swept clearance"
+      ],
+      "preview": "workcell_clearance.webp",
+      "reference_cases": 12,
+      "evidence": "workcell_clearance.json"
+    },
+    {
+      "id": "gate_foundry",
+      "title": "Gate Foundry",
+      "stack": [
+        "Blender",
+        "Roblox",
+        "Luau"
+      ],
+      "category": "Cross-tool",
+      "scope": "A Blender-to-Roblox primitive assembly pipeline. No uploaded MeshPart IDs are fabricated; Studio physics is outside the executed scope.",
+      "capabilities": [
+        "Cross-tool assembly",
+        "Axis/pivot fidelity",
+        "Controller verification"
+      ],
+      "preview": "gate_foundry.webp",
+      "reference_cases": 12,
+      "evidence": "gate_foundry.json"
+    },
+    {
+      "id": "relay_vault",
+      "title": "Relay Vault",
+      "stack": [
+        "Godot"
+      ],
+      "category": "Interaction",
+      "scope": "Godot 2D collision and game-state execution.",
+      "capabilities": [
+        "Navigation",
+        "Inventory dependencies",
+        "Energy budgets"
+      ],
+      "preview": "relay_vault.svg",
+      "reference_cases": 12,
+      "evidence": "relay_vault.json"
+    },
+    {
+      "id": "freight_lift",
+      "title": "Freight Lift",
+      "stack": [
+        "Godot"
+      ],
+      "category": "System repair",
+      "scope": "Godot 3D character motion, moving collision bodies and controller execution.",
+      "capabilities": [
+        "Controller repair",
+        "Moving platforms",
+        "Regression checks"
+      ],
+      "preview": "freight_lift.svg",
+      "reference_cases": 12,
+      "evidence": "freight_lift.json"
+    },
+    {
+      "id": "cargo_dock",
+      "title": "Cargo Dock",
+      "stack": [
+        "Panda3D",
+        "Bullet"
+      ],
+      "category": "Interaction",
+      "scope": "Panda3D and Bullet rigid-body dynamics without a rendering window.",
+      "capabilities": [
+        "Rigid-body control",
+        "Contact constraints",
+        "Precision placement"
+      ],
+      "preview": "cargo_dock.svg",
+      "reference_cases": 12,
+      "evidence": "cargo_dock.json"
+    },
+    {
+      "id": "occluded_inspection",
+      "title": "Occluded Inspection",
+      "stack": [
+        "Panda3D"
+      ],
+      "category": "Interaction",
+      "scope": "Geometric camera coverage and collision-ray visibility; not learned image recognition.",
+      "capabilities": [
+        "Active perception",
+        "Occlusion reasoning",
+        "Coverage planning"
+      ],
+      "preview": "occluded_inspection.svg",
+      "reference_cases": 12,
+      "evidence": "occluded_inspection.json"
+    },
+    {
+      "id": "circuit_recovery",
+      "title": "Circuit Recovery",
+      "stack": [
+        "Godot"
+      ],
+      "category": "System repair",
+      "scope": "A GDScript circuit game and native component state; not an electrical-physics simulation.",
+      "capabilities": [
+        "Causal reasoning",
+        "Safe sequencing",
+        "Configuration repair"
+      ],
+      "preview": "circuit_recovery.svg",
+      "reference_cases": 12,
+      "evidence": "circuit_recovery.json"
+    },
+    {
+      "id": "asset_rescue",
+      "title": "Asset Rescue",
+      "stack": [
+        "Blender"
+      ],
+      "category": "Authoring",
+      "scope": "Headless Blender authoring, native geometry inspection and actual GLB reimport.",
+      "capabilities": [
+        "Asset diagnosis",
+        "Mesh constraints",
+        "Export discipline"
+      ],
+      "preview": "asset_rescue.webp",
+      "reference_cases": 12,
+      "evidence": "asset_rescue.json"
+    },
+    {
+      "id": "airlock_authority",
+      "title": "Airlock Authority",
+      "stack": [
+        "Roblox",
+        "Luau",
+        "Lune"
+      ],
+      "category": "System repair",
+      "scope": "Actual Luau execution and native Roblox artifact inspection. Studio play mode, physics and replication have not been executed.",
+      "capabilities": [
+        "Authority protocols",
+        "Interlocks",
+        "Adversarial requests"
+      ],
+      "preview": "airlock_authority.svg",
+      "reference_cases": 12,
+      "evidence": "airlock_authority.json"
+    }
+  ]
+}

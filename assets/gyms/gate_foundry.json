@@ -1,0 +1,586 @@
+{
+  "schema_version": 1,
+  "release": "0.1.0",
+  "gym": {
+    "id": "gate_foundry",
+    "title": "Gate Foundry",
+    "env_id": "Playfield/GateFoundry-v0",
+    "backend": "pipeline",
+    "category": "Cross-tool",
+    "stack": [
+      "Blender",
+      "Roblox",
+      "Luau"
+    ],
+    "assignment": "Repair an industrial gate in Blender, transfer its exact cuboid geometry into native Roblox Parts, and complete an authenticated opening, passage, closing, and locking cycle.",
+    "skill": "Cross-tool geometry, unit/axis conversion, hinge identity, interlocks, and controller verification.",
+    "verification": "Cross-tool artifact and Luau execution",
+    "destination": "roblox"
+  },
+  "description": {
+    "short": "Model the gate, preserve its geometry in Roblox, and complete the full authorized operating cycle.",
+    "capabilities": [
+      "Cross-tool assembly",
+      "Axis/pivot fidelity",
+      "Controller verification"
+    ],
+    "sequence": [
+      "Repair the gate assembly in Blender",
+      "Reconstruct exact native Roblox Parts from measured cuboids",
+      "Authenticate, calibrate, open, pass, close and resecure"
+    ],
+    "gates": [
+      "The authoring .blend and actual export must agree",
+      "Native post, leaf, aperture and hinge geometry must preserve the measured source",
+      "The Luau cycle and independently replayed native candidate must complete and end resecured"
+    ],
+    "variation": "Seeded aperture dimensions, hinge/geometry defects, calibration and cargo codes across authoring and control stages.",
+    "negative": "Moved posts, shrunken colliders, forged hinges, modified controller source and altered manifest requirements are rejected.",
+    "artifacts": [
+      "Actual .blend, GLB and cuboid manifest",
+      "Native Roblox Part assembly .rbxl",
+      "Dual-stage authoring and Luau/native artifact reports"
+    ],
+    "scope": "A Blender-to-Roblox primitive assembly pipeline. No uploaded MeshPart IDs are fabricated; Studio physics is outside the executed scope.",
+    "preview": "Native Blender render of reference artifact"
+  },
+  "scope": "A Blender-to-Roblox primitive assembly pipeline. No uploaded MeshPart IDs are fabricated; Studio physics is outside the executed scope.",
+  "reference_policy": "Scripted oracle; this verifies mechanics, not learned-policy performance.",
+  "source_sha256": "3c5a25d7ca48bf84aa5f9443517e9cbfb7d44c1bf56aa8b672e8dedfe4edf11c",
+  "cases": [
+    {
+      "gym": "gate_foundry",
+      "seed": 0,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 26,
+      "elapsed_seconds": 5.914,
+      "verified_at": "2026-12-03T05:59:33.483937+00:00",
+      "verification_level": "Cross-tool artifact and Luau execution"
+    },
+    {
+      "gym": "gate_foundry",
+      "seed": 0,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 35,
+      "elapsed_seconds": 5.935,
+      "verified_at": "2026-12-03T05:59:39.421435+00:00",
+      "verification_level": "Cross-tool artifact and Luau execution"
+    },
+    {
+      "gym": "gate_foundry",
+      "seed": 0,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 51,
+      "elapsed_seconds": 5.99,
+      "verified_at": "2026-12-03T05:59:45.415444+00:00",
+      "verification_level": "Cross-tool artifact and Luau execution"
+    },
+    {
+      "gym": "gate_foundry",
+      "seed": 17,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 25,
+      "elapsed_seconds": 5.922,
+      "verified_at": "2026-12-03T05:59:51.341517+00:00",
+      "verification_level": "Cross-tool artifact and Luau execution"
+    },
+    {
+      "gym": "gate_foundry",
+      "seed": 17,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 33,
+      "elapsed_seconds": 5.966,
+      "verified_at": "2026-12-03T05:59:57.310218+00:00",
+      "verification_level": "Cross-tool artifact and Luau execution"
+    },
+    {
+      "gym": "gate_foundry",
+      "seed": 17,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 52,
+      "elapsed_seconds": 6.014,
+      "verified_at": "2026-12-03T06:00:03.326908+00:00",
+      "verification_level": "Cross-tool artifact and Luau execution"
+    },
+    {
+      "gym": "gate_foundry",
+      "seed": 30,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 26,
+      "elapsed_seconds": 5.89,
+      "verified_at": "2026-12-03T06:00:09.221364+00:00",
+      "verification_level": "Cross-tool artifact and Luau execution"
+    },
+    {
+      "gym": "gate_foundry",
+      "seed": 30,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 35,
+      "elapsed_seconds": 5.917,
+      "verified_at": "2026-12-03T06:00:15.141940+00:00",
+      "verification_level": "Cross-tool artifact and Luau execution"
+    },
+    {
+      "gym": "gate_foundry",
+      "seed": 30,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 54,
+      "elapsed_seconds": 6.01,
+      "verified_at": "2026-12-03T06:00:21.155842+00:00",
+      "verification_level": "Cross-tool artifact and Luau execution"
+    },
+    {
+      "gym": "gate_foundry",
+      "seed": 59,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 26,
+      "elapsed_seconds": 5.888,
+      "verified_at": "2026-12-03T06:00:27.048511+00:00",
+      "verification_level": "Cross-tool artifact and Luau execution"
+    },
+    {
+      "gym": "gate_foundry",
+      "seed": 59,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 35,
+      "elapsed_seconds": 5.925,
+      "verified_at": "2026-12-03T06:00:32.976298+00:00",
+      "verification_level": "Cross-tool artifact and Luau execution"
+    },
+    {
+      "gym": "gate_foundry",
+      "seed": 59,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 52,
+      "elapsed_seconds": 6.045,
+      "verified_at": "2026-12-03T06:00:39.024986+00:00",
+      "verification_level": "Cross-tool artifact and Luau execution"
+    }
+  ],
+  "negative_case": {
+    "gym": "gate_foundry",
+    "policy": "noop",
+    "rejected": true,
+    "steps": 33,
+    "error": null
+  },
+  "canonical_episode": {
+    "seed": 17,
+    "difficulty": 1,
+    "steps": 33,
+    "success": true,
+    "independent_verified": true,
+    "checks": {
+      "authoring": {
+        "blend_file": true,
+        "glb_file": true,
+        "manifest_file": true,
+        "manifest_schema": true,
+        "blend:object_set": true,
+        "blend:GatePostLeft:dimensions_xy": true,
+        "blend:GatePostLeft:dimension_z": true,
+        "blend:GatePostLeft:applied_transform": true,
+        "blend:GatePostLeft:pivot": true,
+        "blend:GatePostLeft:collision_role": true,
+        "blend:GatePostLeft:topology": true,
+        "blend:GatePostLeft:alignment": true,
+        "blend:GatePostRight:dimensions_xy": true,
+        "blend:GatePostRight:dimension_z": true,
+        "blend:GatePostRight:applied_transform": true,
+        "blend:GatePostRight:pivot": true,
+        "blend:GatePostRight:collision_role": true,
+        "blend:GatePostRight:topology": true,
+        "blend:GatePostRight:alignment": true,
+        "blend:GateLintel:dimensions_xy": true,
+        "blend:GateLintel:dimension_z": true,
+        "blend:GateLintel:applied_transform": true,
+        "blend:GateLintel:pivot": true,
+        "blend:GateLintel:collision_role": true,
+        "blend:GateLintel:topology": true,
+        "blend:GateLintel:alignment": true,
+        "blend:GateLeaf:dimensions_xy": true,
+        "blend:GateLeaf:dimension_z": true,
+        "blend:GateLeaf:applied_transform": true,
+        "blend:GateLeaf:pivot": true,
+        "blend:GateLeaf:collision_role": true,
+        "blend:GateLeaf:topology": true,
+        "blend:GateLeaf:alignment": true,
+        "manifest_object_set": true,
+        "manifest:GatePostLeft": true,
+        "manifest:GatePostRight": true,
+        "manifest:GateLintel": true,
+        "manifest:GateLeaf": true,
+        "manifest_bounds": true,
+        "metadata_contract": true,
+        "glb_object_set": true,
+        "glb:GatePostLeft": true,
+        "glb:GatePostRight": true,
+        "glb:GateLintel": true,
+        "glb:GateLeaf": true
+      },
+      "controller_artifact": {
+        "actual_native_state_matches_replayed_episode": true,
+        "canonical_adapter": true,
+        "canonical_source_Core": true,
+        "canonical_source_Manifest": true,
+        "canonical_source_SceneAdapter": true,
+        "canonical_studio_verifier": true,
+        "deterministic_reset": true,
+        "episode_action_limit": true,
+        "episode_completed": true,
+        "episode_identity": true,
+        "external_blender_manifest_matches": true,
+        "geometry_axis_conversion": true,
+        "geometry_finite_cuboids": true,
+        "geometry_hinge_alignment": true,
+        "geometry_hinge_axis": true,
+        "geometry_positive_aperture": true,
+        "geometry_sufficient_clearance": true,
+        "independent_reference_trace": true,
+        "known_gym": true,
+        "known_verification_mode": true,
+        "module_class_Core": true,
+        "module_class_Manifest": true,
+        "module_class_SceneAdapter": true,
+        "no_forged_success_flag": true,
+        "no_unmapped_executable_sources": true,
+        "observation_finite_bounds": true,
+        "observation_length": true,
+        "reference_aperture_clearance": true,
+        "reference_authorized": true,
+        "reference_cycle_committed": true,
+        "reference_hinge_aligned": true,
+        "reference_lock_interlock": true,
+        "reference_manifest_valid": true,
+        "reference_passage_verified": true,
+        "reference_secured_after_passage": true,
+        "rejects_closed_passage": true,
+        "rejects_lock_while_open": true,
+        "rejects_wrong_credential": true,
+        "reward_bounded": true,
+        "terminal_aperture_clearance": true,
+        "terminal_authorized": true,
+        "terminal_cycle_committed": true,
+        "terminal_hinge_aligned": true,
+        "terminal_idempotence": true,
+        "terminal_lock_interlock": true,
+        "terminal_manifest_valid": true,
+        "terminal_passage_verified": true,
+        "terminal_secured_after_passage": true
+      }
+    },
+    "actions": [
+      {
+        "stage": "authoring",
+        "action": [
+          0,
+          0
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          7,
+          0
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          1,
+          1
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          3,
+          3
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          4,
+          3
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          5,
+          1
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          5,
+          3
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          8,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          8,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          7
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          9,
+          10
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          3,
+          1
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          2,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          4,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          6,
+          5
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          5,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          5,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          5,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          5,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          5,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          5,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          5,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          5,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          7,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          11,
+          0
+        ]
+      }
+    ]
+  },
+  "preview_attribution": {
+    "schema_version": 1,
+    "caption": "Native Blender render of reference artifact",
+    "not_an_engine_screenshot": true,
+    "gym": "gate_foundry",
+    "seed": 17,
+    "native_version": "5.2.1 LTS",
+    "source_artifact_sha256": {
+      "asset.blend": "278ab7992857e46f72a54b7f1f221836fab12504fb9f2789c7ea0e30f632d213",
+      "asset.glb": "221f1433f04af580438230ea9ad3dcce898cb6b5386b8796919928548ac67ee7",
+      "primitive_manifest.json": "bbd405e00d52bf9e4e4d029c6684f22ef470b67ef3f077671fc2a7e2cc4db499"
+    },
+    "image_sha256": "42ccc369b1cb6894df476b3e4494306bcdcb9ca72c51d10abb9c4a31e3b0cdf8",
+    "resolution": [
+      1000,
+      750
+    ],
+    "projected_asset_bounds": {
+      "min": [
+        0.28557679057121277,
+        0.1031746193766594
+      ],
+      "max": [
+        0.7144232392311096,
+        0.89682537317276
+      ]
+    },
+    "render": {
+      "engine": "Cycles CPU",
+      "threads": 2,
+      "samples": 12,
+      "projection": "orthographic",
+      "scene_adjustments": [
+        "studio backdrop plane",
+        "studio lights",
+        "fitted orthographic camera"
+      ],
+      "asset_geometry_modified": false,
+      "asset_materials_modified": false
+    },
+    "measured_object_count": 4,
+    "published_image_sha256": "71395471b8d87055dadeafc1bd69b415b7dc64ac6879c7e4fb4ddf70951a4966"
+  },
+  "verified_at": "2026-12-03T06:00:40.716642+00:00"
+}

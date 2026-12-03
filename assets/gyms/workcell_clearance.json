@@ -1,0 +1,614 @@
+{
+  "schema_version": 1,
+  "release": "0.1.0",
+  "gym": {
+    "id": "workcell_clearance",
+    "title": "Workcell Clearance",
+    "env_id": "Playfield/WorkcellClearance-v0",
+    "backend": "pipeline",
+    "category": "Cross-tool",
+    "stack": [
+      "Blender",
+      "Panda3D",
+      "Bullet"
+    ],
+    "assignment": "Repair a workstation assembly in Blender, transfer its measured primitives, and prove a physical cargo carrier can traverse the required service aisle.",
+    "skill": "Layout repair, provenance, native geometry comparison, swept clearance, and collision replay.",
+    "verification": "Cross-tool native runtime",
+    "destination": "panda"
+  },
+  "description": {
+    "short": "Carry a layout repair across tools, then test the service aisle with physical cargo.",
+    "capabilities": [
+      "Spatial repair",
+      "Geometry provenance",
+      "Swept clearance"
+    ],
+    "sequence": [
+      "Repair the Blender workstation and its intruding support",
+      "Transfer the measured cuboid assembly to Panda3D",
+      "Sweep and physically traverse the protected cargo corridor"
+    ],
+    "gates": [
+      "Blender's actual scene and exported geometry must pass independent checks",
+      "Native engine geometry/colliders must match measured source primitives",
+      "The protected aisle sweep and Bullet cargo replay must both succeed"
+    ],
+    "variation": "Seeded aisle dimensions and component defects; the destination's required route cannot be redefined by the manifest.",
+    "negative": "A blocked support, disabled collision, forged bounds or test fixture presented as a production handoff is rejected.",
+    "artifacts": [
+      "Source .blend, GLB and primitive manifest",
+      "Native Panda3D assembly .bam",
+      "Native sweeps, collision replay and provenance reports"
+    ],
+    "scope": "Exact cuboid-primitive transfer and native Bullet clearance checks; not a generic arbitrary-mesh importer.",
+    "preview": "Native Blender render of reference artifact"
+  },
+  "scope": "Exact cuboid-primitive transfer and native Bullet clearance checks; not a generic arbitrary-mesh importer.",
+  "reference_policy": "Scripted oracle; this verifies mechanics, not learned-policy performance.",
+  "source_sha256": "3c5a25d7ca48bf84aa5f9443517e9cbfb7d44c1bf56aa8b672e8dedfe4edf11c",
+  "cases": [
+    {
+      "gym": "workcell_clearance",
+      "seed": 0,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 32,
+      "elapsed_seconds": 5.894,
+      "verified_at": "2026-12-03T05:58:16.205699+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "workcell_clearance",
+      "seed": 0,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 37,
+      "elapsed_seconds": 5.902,
+      "verified_at": "2026-12-03T05:58:22.111468+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "workcell_clearance",
+      "seed": 0,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 39,
+      "elapsed_seconds": 5.901,
+      "verified_at": "2026-12-03T05:58:28.017505+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "workcell_clearance",
+      "seed": 17,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 32,
+      "elapsed_seconds": 5.916,
+      "verified_at": "2026-12-03T05:58:33.938694+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "workcell_clearance",
+      "seed": 17,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 38,
+      "elapsed_seconds": 5.959,
+      "verified_at": "2026-12-03T05:58:39.918840+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "workcell_clearance",
+      "seed": 17,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 42,
+      "elapsed_seconds": 5.996,
+      "verified_at": "2026-12-03T05:58:45.919763+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "workcell_clearance",
+      "seed": 30,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 32,
+      "elapsed_seconds": 5.929,
+      "verified_at": "2026-12-03T05:58:51.854593+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "workcell_clearance",
+      "seed": 30,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 39,
+      "elapsed_seconds": 6.042,
+      "verified_at": "2026-12-03T05:58:57.900538+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "workcell_clearance",
+      "seed": 30,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 39,
+      "elapsed_seconds": 5.972,
+      "verified_at": "2026-12-03T05:59:03.877482+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "workcell_clearance",
+      "seed": 59,
+      "difficulty": 0,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 33,
+      "elapsed_seconds": 5.988,
+      "verified_at": "2026-12-03T05:59:09.870802+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "workcell_clearance",
+      "seed": 59,
+      "difficulty": 1,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 37,
+      "elapsed_seconds": 5.919,
+      "verified_at": "2026-12-03T05:59:15.793773+00:00",
+      "verification_level": "Cross-tool native runtime"
+    },
+    {
+      "gym": "workcell_clearance",
+      "seed": 59,
+      "difficulty": 2,
+      "policy": "reference",
+      "success": true,
+      "independent_verified": true,
+      "steps": 44,
+      "elapsed_seconds": 5.922,
+      "verified_at": "2026-12-03T05:59:21.720951+00:00",
+      "verification_level": "Cross-tool native runtime"
+    }
+  ],
+  "negative_case": {
+    "gym": "workcell_clearance",
+    "policy": "noop",
+    "rejected": true,
+    "steps": 33,
+    "error": null
+  },
+  "canonical_episode": {
+    "seed": 17,
+    "difficulty": 1,
+    "steps": 38,
+    "success": true,
+    "independent_verified": true,
+    "checks": {
+      "authoring": {
+        "blend_file": true,
+        "glb_file": true,
+        "manifest_file": true,
+        "manifest_schema": true,
+        "blend:object_set": true,
+        "blend:WorkbenchTop:dimensions_xy": true,
+        "blend:WorkbenchTop:dimension_z": true,
+        "blend:WorkbenchTop:applied_transform": true,
+        "blend:WorkbenchTop:pivot": true,
+        "blend:WorkbenchTop:collision_role": true,
+        "blend:WorkbenchTop:topology": true,
+        "blend:WorkbenchTop:alignment": true,
+        "blend:WorkbenchLegFL:dimensions_xy": true,
+        "blend:WorkbenchLegFL:dimension_z": true,
+        "blend:WorkbenchLegFL:applied_transform": true,
+        "blend:WorkbenchLegFL:pivot": true,
+        "blend:WorkbenchLegFL:collision_role": true,
+        "blend:WorkbenchLegFL:topology": true,
+        "blend:WorkbenchLegFL:alignment": true,
+        "blend:WorkbenchLegFR:dimensions_xy": true,
+        "blend:WorkbenchLegFR:dimension_z": true,
+        "blend:WorkbenchLegFR:applied_transform": true,
+        "blend:WorkbenchLegFR:pivot": true,
+        "blend:WorkbenchLegFR:collision_role": true,
+        "blend:WorkbenchLegFR:topology": true,
+        "blend:WorkbenchLegFR:alignment": true,
+        "blend:WorkbenchLegBL:dimensions_xy": true,
+        "blend:WorkbenchLegBL:dimension_z": true,
+        "blend:WorkbenchLegBL:applied_transform": true,
+        "blend:WorkbenchLegBL:pivot": true,
+        "blend:WorkbenchLegBL:collision_role": true,
+        "blend:WorkbenchLegBL:topology": true,
+        "blend:WorkbenchLegBL:alignment": true,
+        "blend:WorkbenchLegBR:dimensions_xy": true,
+        "blend:WorkbenchLegBR:dimension_z": true,
+        "blend:WorkbenchLegBR:applied_transform": true,
+        "blend:WorkbenchLegBR:pivot": true,
+        "blend:WorkbenchLegBR:collision_role": true,
+        "blend:WorkbenchLegBR:topology": true,
+        "blend:WorkbenchLegBR:alignment": true,
+        "blend:CorridorGuard:dimensions_xy": true,
+        "blend:CorridorGuard:dimension_z": true,
+        "blend:CorridorGuard:applied_transform": true,
+        "blend:CorridorGuard:pivot": true,
+        "blend:CorridorGuard:collision_role": true,
+        "blend:CorridorGuard:topology": true,
+        "blend:CorridorGuard:alignment": true,
+        "manifest_object_set": true,
+        "manifest:WorkbenchTop": true,
+        "manifest:WorkbenchLegFL": true,
+        "manifest:WorkbenchLegFR": true,
+        "manifest:WorkbenchLegBL": true,
+        "manifest:WorkbenchLegBR": true,
+        "manifest:CorridorGuard": true,
+        "manifest_bounds": true,
+        "metadata_contract": true,
+        "glb_object_set": true,
+        "glb:WorkbenchTop": true,
+        "glb:WorkbenchLegFL": true,
+        "glb:WorkbenchLegFR": true,
+        "glb:WorkbenchLegBL": true,
+        "glb:WorkbenchLegBR": true,
+        "glb:CorridorGuard": true
+      },
+      "runtime": {
+        "required_artifacts_exist": true,
+        "recorded_episode_successful": true,
+        "task_identity_matches": true,
+        "native_version_matches": true,
+        "recorded_history_matches_step_count": true,
+        "fixture_policy_satisfied": true,
+        "native_scene_reopened": true,
+        "source_manifest_unchanged": true,
+        "native_geometry_inventory_matches": true,
+        "native_static_geometry_matches_task": true,
+        "native_colliders_match_task": true,
+        "reopened_artifact_payload_sweeps_clear": true,
+        "all_recorded_actions_replayed": true,
+        "fresh_native_replay_succeeds": true,
+        "fresh_native_hard_gates_pass": true,
+        "physics_tick_count_matches": true,
+        "recorded_final_state_matches_replay": true,
+        "native_payload_present": true,
+        "native_payload_pose_matches_replay": true,
+        "native_payload_mass_and_shape_match": true,
+        "native_payload_rotation_matches_replay": true,
+        "fresh_import_geometry_checks_pass": true,
+        "fresh_payload_sweeps_clear": true
+      }
+    },
+    "actions": [
+      {
+        "stage": "authoring",
+        "action": [
+          0,
+          0
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          7,
+          3
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          1,
+          4
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          7,
+          4
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          2,
+          3
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          7,
+          3
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          6,
+          4
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          3,
+          1
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          3,
+          2
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          4,
+          3
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          4,
+          4
+        ]
+      },
+      {
+        "stage": "authoring",
+        "action": [
+          8,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          12
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          1,
+          8
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          8,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          8,
+          0
+        ]
+      },
+      {
+        "stage": "runtime",
+        "action": [
+          9,
+          0
+        ]
+      }
+    ]
+  },
+  "preview_attribution": {
+    "schema_version": 1,
+    "caption": "Native Blender render of reference artifact",
+    "not_an_engine_screenshot": true,
+    "gym": "workcell_clearance",
+    "seed": 17,
+    "native_version": "5.2.1 LTS",
+    "source_artifact_sha256": {
+      "asset.blend": "e1c930c1cf5fc0578a0b4d98177b1f0f6b95be31623500abf9199a235a8595e8",
+      "asset.glb": "60cba6ef51a54c611fcf987d11c575e29b21c601fc16a147cc040fe916307c4a",
+      "primitive_manifest.json": "2feaa9d17932796b3cee4348c60cef887553ab4a81df2b1049138a9fddfd3b02"
+    },
+    "image_sha256": "b987e508ac9a4adacae7ca7a850691ac2ad41df829b29f36bbceb0515e12df4e",
+    "resolution": [
+      1000,
+      750
+    ],
+    "projected_asset_bounds": {
+      "min": [
+        0.15709346532821655,
+        0.10317455977201462
+      ],
+      "max": [
+        0.8429064750671387,
+        0.89682537317276
+      ]
+    },
+    "render": {
+      "engine": "Cycles CPU",
+      "threads": 2,
+      "samples": 12,
+      "projection": "orthographic",
+      "scene_adjustments": [
+        "studio backdrop plane",
+        "studio lights",
+        "fitted orthographic camera"
+      ],
+      "asset_geometry_modified": false,
+      "asset_materials_modified": false
+    },
+    "measured_object_count": 6,
+    "published_image_sha256": "83f0458c1301eef5c9391b481484f5b0144633a35ed766026c531e94bf6a98be"
+  },
+  "verified_at": "2026-12-03T06:00:40.716642+00:00"
+}

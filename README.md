@@ -39,6 +39,8 @@ Pushes to `master` in [dhruvchaudhariwork/worldlabs-site](https://github.com/dhr
 
 ## Illustration assets
 
+The `/gyms` library documents ten implemented task environments separately from the research memo. Its static task briefs, native Blender reference renders, telemetry schematics, and public JSON evidence are exported from the private Playfield Gyms source checkout. The public page includes the exact execution limits and labels scripted reference results separately from learned-policy performance. It uses no WebGL, loading screen, or continuously running animation. `python scripts/check-gyms.py` runs optional headless layout, filter, detail, and evidence-link checks against the local server; it requires Python Playwright installed separately and never attaches to a user browser.
+
 The current memo contains three figures in the shared homepage style:
 
 1. An original cross-tool workflow showing asset authoring, engine integration, runtime verification, and shared task state.
