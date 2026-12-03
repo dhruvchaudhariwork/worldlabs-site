@@ -47,9 +47,7 @@
   <div id="scroll-space" aria-hidden="true"></div>
   <main class="ui" aria-label="Playfield Labs research">
     <header class="top">
-      <a class="brand" href="#" data-home aria-label="Playfield Labs, return to the field"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 20.3 7.3v9.4L12 21.5l-8.3-4.8V7.3L12 2.5Zm-8.3 4.8L12 12.1l8.3-4.8M12 12.1v9.4" stroke="#ff6a13" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12.1" r="1.7" fill="#ffb36b"/></svg><span>playfield labs</span></a>
-      <div class="status label" aria-hidden="true"><i class="status-dot"></i><span class="status-copy">Scroll to sink in</span></div>
-      <button class="sound label" type="button" aria-pressed="false" aria-label="Turn ambient sound on"><span class="sound-label">Sound off</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+      <a class="brand" href="#" data-home aria-label="Playfield Labs, return to the field"><img src="./assets/brand-orange.svg" alt="" width="32" height="32"><span>playfield labs</span></a>
     </header>
     <ul class="rail" aria-label="Story navigation"><li><button type="button" data-scroll="0" aria-label="Field" class="is-current" aria-current="step"><em>Field</em>00<i class="rail-dot"></i></button></li><li><button type="button" data-scroll="1" aria-label="Data"><em>Data</em>01<i class="rail-dot"></i></button></li><li><button type="button" data-scroll="2" aria-label="Learning"><em>Learning</em>02<i class="rail-dot"></i></button></li><li><button type="button" data-scroll="3" aria-label="Tasks"><em>Tasks</em>03<i class="rail-dot"></i></button></li><li><button type="button" data-scroll="4" aria-label="Progress"><em>Progress</em>04<i class="rail-dot"></i></button></li><li><button type="button" data-scroll="5" aria-label="Connect"><em>Connect</em>05<i class="rail-dot"></i></button></li></ul>
     <section class="story hero is-active" data-sec="0" aria-hidden="false"><h1><span class="split" data-start="0">Worlds for</span><span class="split" data-start="11">learning</span></h1><div class="hero-intro"><p class="intro split">Original training data. Worlds to learn in. We build game-engine environments for agents that plan, create, and recover — and a research loop to measure what they learn.</p><a class="research-link fx" href="https://tryworldlabs.com/memo">Read our research thesis</a></div></section>
@@ -58,7 +56,6 @@
     <section class="story stat" data-sec="3" aria-hidden="true" inert><h2><span class="split">Long-horizon tasks</span><sup class="count fx" data-value="3" aria-label="Chapter three">(000)</sup></h2></section>
     <section class="story stat" data-sec="4" aria-hidden="true" inert><h2><span class="split">Measured progress</span><sup class="count fx" data-value="4" aria-label="Chapter four">(000)</sup></h2></section>
     <section class="story outro" data-sec="5" aria-hidden="true" inert><h2 class="split">Build the next world.</h2><div class="outro-actions fx"><a class="replay" href="mailto:dhruv@tryworldlabs.com?subject=Playfield%20Labs%20research">Discuss a partnership</a><button class="replay-again" type="button" data-home>Replay the field ↺</button></div></section>
-    <footer class="bottom label"><button type="button" id="share">Share</button><a class="credit" href="https://tryworldlabs.com/memo">Research by <b>Playfield Labs</b></a></footer>
   </main>
   <div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
   <p class="fallback" id="fallback" role="status">The light field needs WebGL and an internet connection. You can still scroll through the story. Try another browser to see the particles.</p>
@@ -77,8 +74,6 @@
     const shapes=['scatter','dataset','world','planning','verification','system'];
     const pointer={x:0,y:0,sx:0,sy:0,px:width/2,py:height/2,inside:false,tapUntil:0,touch:false};
     const cursor=document.querySelector('.cursor'),dot=document.querySelector('.cursor-dot');let cx=width/2,cy=height/2;
-    let statusTarget='Scroll to sink in',pendingStatus='',statusTimer;
-    const statusCopy=document.querySelector('.status-copy');
     const counterStarts=new Map();
     // Word wrappers preserve natural wrapping; accessible text is announced once rather than letter by letter.
     document.querySelectorAll('.split').forEach(element=>{
@@ -90,11 +85,7 @@
         for(const char of token){const span=document.createElement('span');span.className='ch';span.style.setProperty('--i',index++);span.textContent=char;word.append(span)}element.append(word);
       }
     });
-    function setStatus(text){
-      if(text===pendingStatus||(!pendingStatus&&text===statusTarget))return;
-      clearTimeout(statusTimer);pendingStatus=text;statusCopy.classList.add('changing');
-      statusTimer=setTimeout(()=>{statusTarget=pendingStatus;statusCopy.textContent=pendingStatus;pendingStatus='';statusCopy.classList.remove('changing')},300);
-    }
+
     function activate(index){
       if(index===active)return;active=index;
       sections.forEach((section,i)=>{const on=i===index;section.classList.toggle('is-active',on);section.setAttribute('aria-hidden',String(!on));section.inert=!on});
@@ -104,7 +95,6 @@
     function updateStory(now){
       let next=-1;for(let i=0;i<ranges.length;i++){const [a,b]=ranges[i];if(prog>=a+(i===0?0:.012)&&prog<=b-(i===5?0:.012)){next=i;break}}
       activate(next);
-      setStatus(next===0?'Scroll to sink in':next===5?'The last light':next>0?'Stay close':prog>=.73?'Almost there':'Keep drifting');
       for(const [element,start] of counterStarts){if(!element.closest('.story').classList.contains('is-active')){counterStarts.delete(element);continue}const p=clamp((now-start)/1300),value=Number(element.dataset.value);element.textContent=`(${String(Math.round(value*(1-(1-p)**3))).padStart(3,'0')})`;if(p===1)counterStarts.delete(element)}
     }
     function measure(){width=innerWidth;height=innerHeight;maxScroll=Math.max(1,document.documentElement.scrollHeight-height);target=clamp(scrollY/maxScroll)}
@@ -112,11 +102,6 @@
     function goTo(index){scrollTo({top:stops[index]*maxScroll,behavior:reduced.matches?'instant':'smooth'})}
     rail.forEach(button=>button.addEventListener('click',()=>goTo(Number(button.dataset.scroll))));
     document.querySelectorAll('[data-home]').forEach(button=>button.addEventListener('click',event=>{event.preventDefault();goTo(0)}));
-    let shareTimer;document.querySelector('#share').addEventListener('click',async()=>{
-      const button=document.querySelector('#share');clearTimeout(shareTimer);
-      try{if(navigator.share){await navigator.share({title:document.title,url:location.href});return}if(location.protocol==='file:'||!navigator.clipboard)throw Error('No public URL');await navigator.clipboard.writeText(location.href);button.textContent='Link copied'}catch(error){if(error.name==='AbortError')return;button.textContent='Copy the URL'}
-      shareTimer=setTimeout(()=>button.textContent='Share',1800);
-    });
     // Audio is only created after a deliberate button press; no audio is requested on page load.
     let audio,master,audioOn=false;
     function makeAudio(){
@@ -125,7 +110,6 @@
       for(const [type,freq,gain] of [['sawtooth',55,.16],['sawtooth',55.35,.16],['triangle',82.4,.1],['sine',110.6,.08]]){const oscillator=audio.createOscillator(),volume=audio.createGain();oscillator.type=type;oscillator.frequency.value=freq;volume.gain.value=gain;oscillator.connect(volume).connect(filter);oscillator.start()}
       const lfo=audio.createOscillator(),depth=audio.createGain();lfo.frequency.value=.06;depth.gain.value=240;lfo.connect(depth).connect(filter.frequency);lfo.start();
     }
-    const soundButton=document.querySelector('.sound');soundButton.addEventListener('click',async()=>{try{if(!audio)makeAudio();await audio.resume();audioOn=!audioOn;master.gain.setTargetAtTime(audioOn?.14:0,audio.currentTime,.5);soundButton.setAttribute('aria-pressed',String(audioOn));soundButton.setAttribute('aria-label',audioOn?'Turn ambient sound off':'Turn ambient sound on');document.querySelector('.sound-label').textContent=audioOn?'Sound on':'Sound off'}catch{document.querySelector('.sound-label').textContent='Sound unavailable'}});
     function blip(){if(!audioOn||!audio)return;const now=audio.currentTime,oscillator=audio.createOscillator(),volume=audio.createGain();oscillator.type='sine';oscillator.frequency.setValueAtTime(740+Math.random()*200,now);oscillator.frequency.exponentialRampToValueAtTime(220,now+.6);volume.gain.setValueAtTime(0,now);volume.gain.linearRampToValueAtTime(.12,now+.025);volume.gain.exponentialRampToValueAtTime(.0001,now+.85);oscillator.connect(volume).connect(master);oscillator.start(now);oscillator.stop(now+.86)}
     addEventListener('pointermove',event=>{lastInteraction=performance.now();pointer.px=event.clientX;pointer.py=event.clientY;pointer.x=event.clientX/width*2-1;pointer.y=1-event.clientY/height*2;pointer.touch=event.pointerType==='touch';pointer.inside=!pointer.touch;if(fine.matches&&!pointer.touch){cursor.classList.add('visible');dot.classList.add('visible');dot.style.transform=`translate3d(${pointer.px}px,${pointer.py}px,0) translate(-50%,-50%)`}},{passive:true});
     document.addEventListener('pointerleave',()=>{pointer.inside=false;cursor.classList.remove('visible');dot.classList.remove('visible')});
