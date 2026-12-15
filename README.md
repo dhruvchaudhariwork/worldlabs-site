@@ -1,37 +1,22 @@
 # Playfield Labs
 
-Website for [tryworldlabs.com](https://tryworldlabs.com).
-
-The homepage is a warm, orange, scroll-driven WebGL field. Procedural silk terrain, sparkles, dust, cursor trails, and click ripples surround particle sculptures that morph through six story chapters. The copy introduces Playfield Labs' original training data, game-engine learning environments, long-horizon tasks, and controlled evaluation. Chapter numbers identify the story sequence; they are not research or business metrics. The research thesis and email contact remain accessible.
-
-The original sculptures follow the research itself: layered data sheets with moving tokens; a stepped game environment with an agent moving toward a goal gate; a branching planning graph with travelling signals; a scanning verification frame; and a connected research loop linking data, worlds, planning, and evaluation. These are conceptual process illustrations, not screenshots of implemented products or reported benchmark results. All geometry is sampled once from weighted lines, boxes, and nodes. The scene reuses one sculpture draw call and the same particle count; motion runs in the vertex shader.
-
-`index.html` contains all homepage CSS and one inline module, with no build step, images, or videos. It can be opened directly as a local file; an internet connection is needed for the Three.js r160 CDN import and Google Fonts Geist. Ambient audio starts only after choosing Sound on. The page supports mobile layouts, keyboard navigation, reduced motion, and a readable scroll story when WebGL or the CDN is unavailable.
-
-The hero is visible in the initial HTML. There is no loading overlay, progress counter, artificial startup delay, or scroll lock; the WebGL scene initializes behind the usable page.
-
-The WebGL scene uses a bounded render resolution independent of DOM text: at most 1.1 million pixels on desktop and 480,000 on small screens. Terrain streak noise is interpolated from the vertex shader instead of recalculated per pixel. Geometry is reduced, invisible ceiling layers are skipped, and idle trail textures and settled particle buffers stop uploading. The scene targets 60 frames per second during interaction and 30 while idle (15 with reduced motion), and lowers resolution further if sustained frame delays are detected. Film grain stays on one static viewport-sized layer; rendering stops in hidden tabs.
-
-## Files
-
-- `index.html`: standalone procedural WebGL homepage, including styles, shaders, sound, and interactions.
-- `memo.html`, `memo.css`: a detailed research memo at `/memo` covering game-engine RL, connected creative workflows, verification, existing-game partnerships, a proposed hosting model, broader simulation applications, and controlled experiments. It cites eight research papers and four primary technical references. The memo retains its editorial typography and responsive and print layouts.
-- `horizon.css`: retained layout and typography for the research memo. The homepage uses inline styles.
-- `assets/memo-figures/`: original workflow and training-loop diagrams, two source-derived research charts, mobile SVG compositions, downloadable PNGs, and the chart data in `research-data.csv`.
-- `scripts/render-memo-figures.py`: optional Matplotlib authoring script for the figures; the site serves the committed assets and needs no Python runtime or build step.
-- `assets/` and root icons: brand mark, local fonts, and their licenses.
-- `scripts/dev-server.js`: local static server.
-- `vercel.json`: production URL settings, including redirects from the retired `/benchmark` and `/benchmark.html` URLs to the homepage.
+The homepage, gym library, research memo, developer proposals and contact page share local fonts and static HTML. The local Node server and Vercel both run the same inquiry handler.
 
 ## Development
 
-Use Node.js 22 or later. No dependencies or build step are required.
+Use Node.js 22 or later. Run `npm ci`, then `npm run dev`. The server defaults to port 3000. There is no build step.
 
-```bash
-npm run dev
-```
+Run `node --test` for inquiry checks with an in-memory mail transport. The optional browser checks in `scripts/check-gyms.py` require Python Playwright, Chromium and the local server on port 3000.
 
-Open `http://localhost:3000`. Set `PORT` to use another port.
+## Contact and game proposals
+
+Both forms post JSON to `/api/inquiry`. Nodemailer sends plain text to the published Playfield address. The visitor supplies the reply address only. The handler does not store submissions. Keep secrets in server-side environment settings. The local server reads the process environment.
+
+Direct submission requires an authorized SMTP account, an approved sender address and outbound SMTP access. Configure `SMTP_HOST`, `SMTP_PORT` (465 for implicit TLS or 587 for required STARTTLS), `SMTP_USER`, `SMTP_PASS` and `SMTP_FROM` (bare email address). Without configuration the forms prepare drafts for visitors to send themselves.
+
+The handler limits JSON to 16 KiB and allows up to ten mail attempts per minute per warm function instance across both forms. The limit resets on cold starts and cannot coordinate separate instances. Origin checks restrict browsers but direct clients can omit or forge those headers. Before enabling public traffic, apply a per-client rate limit and a global quota for POST /api/inquiry at the hosting layer. Check the real request size at ingress if the platform parses or normalizes JSON before invocation.
+
+Test both forms with permission, check receipt in the Playfield inbox and verify Reply-To. A configured status only indicates that settings are present. An SMTP acceptance response cannot confirm inbox delivery.
 
 ## Production
 
@@ -39,7 +24,7 @@ Pushes to `master` in [dhruvchaudhariwork/worldlabs-site](https://github.com/dhr
 
 ## Illustration assets
 
-The `/gyms` library documents ten implemented task environments separately from the research memo. Its static task briefs, native Blender reference renders, telemetry schematics, and public JSON evidence are exported from the private Playfield Gyms source checkout. The public page includes the exact execution limits and labels scripted reference results separately from learned-policy performance. It uses no WebGL, loading screen, or continuously running animation. `python scripts/check-gyms.py` runs optional headless layout, filter, detail, and evidence-link checks against the local server; it requires Python Playwright installed separately and never attaches to a user browser.
+The [gym samples and capture plan](docs/gym-samples.md) documents the ten scripted reference logs, their image provenance, the limits of the public export and proposed native work. Run `python scripts/check-samples.py` alongside the gym layout checks to compare the interactive viewer with the checked-in JSON.
 
 The current memo contains three figures in the shared homepage style:
 
@@ -49,7 +34,7 @@ The current memo contains three figures in the shared homepage style:
 
 The diagrams describe proposals, not an implemented product. The charts visualize published numerical results, not Playfield Labs measurements; no original paper artwork is reproduced. Source versions, exact values, and uncertainty are recorded in the downloadable CSV. The authoring script embeds the local Geist glyphs as SVG paths and writes a separate mobile layout for each asset, keeping labels sharp and independent of external fonts. To regenerate, use the optional command documented at the top of the script.
 
-The retained illustration from the earlier memo is a conceptual image generated with the built-in image-generation tool, not a screenshot of an implemented environment. It is saved as `assets/memo-environment.jpg` (1600 × 800) and `assets/memo-environment-800.jpg` (800 × 400). The current memo uses a text-based illustrative task; the earlier illustration is retained as an unused source asset. The local EB Garamond and Geist fonts are losslessly compressed to WOFF2; glyph coverage and advance metrics are preserved, with the original licenses alongside them.
+The retained illustration from the earlier memo is a conceptual image generated with the built-in image-generation tool, not a screenshot of an implemented environment. It is saved as `assets/memo-environment.jpg` (1600 × 800) and `assets/memo-environment-800.jpg` (800 × 400). The homepage uses this illustration as a concept study. The local EB Garamond and Geist fonts are losslessly compressed to WOFF2; glyph coverage and advance metrics are preserved, with the original licenses alongside them.
 
 <details>
 <summary>Cover generation prompt</summary>

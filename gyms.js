@@ -5,6 +5,10 @@ const search = document.querySelector('input[type="search"]');
 const count = document.querySelector('.result-count');
 const empty = document.querySelector('.empty');
 document.querySelector('.filterbar').hidden = false;
+for (const card of cards) {
+  card.dataset.search += ' ' + ['h3', 'figcaption', '.description']
+    .map(selector => card.querySelector(selector).textContent.toLocaleLowerCase()).join(' ');
+}
 let filter = 'all';
 function applyFilters() {
   const query = search.value.trim().toLocaleLowerCase();
@@ -25,9 +29,17 @@ buttons.forEach(button => button.addEventListener('click', () => {
 search.addEventListener('input', applyFilters);
 document.querySelector('.filterbar').addEventListener('submit', event => event.preventDefault());
 function openLinkedGym() {
-  const id = decodeURIComponent(location.hash.slice(1));
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); }
+  catch { return; }
   const card = cards.find(item => item.id === id);
-  if (card) {card.querySelector('details').open = true;}
+  if (!card) return;
+  if (card.hidden) {
+    search.value = '';
+    buttons.find(button => button.dataset.filter === 'all').click();
+  }
+  card.querySelector('details').open = true;
+  card.scrollIntoView();
 }
 addEventListener('hashchange', openLinkedGym);
 openLinkedGym();

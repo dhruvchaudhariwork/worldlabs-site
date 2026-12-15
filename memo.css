@@ -68,3 +68,12 @@
   .paper-number { font-size: 6.5pt; padding-top: 2pt; }
   .paper-list p { display: none; }
 }
+.contents { margin: 24px 0 32px; }
+.contents summary { color: var(--accent); list-style: disclosure-closed; display: list-item; margin-left: 18px; }
+.contents[open] summary { list-style: disclosure-open; }
+.contents nav { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 16px; }
+@media screen {
+  .cite { font-size: 13px; padding-inline: 3px; color: var(--accent); }
+  .paper-list p, .chart-panel .chart-note, .memo-figure figcaption { font-size: 14px; }
+}
+@media print { .contents { display: none; } }
